@@ -7,7 +7,7 @@ The driver supports running 32-bit and 64-bit versions of the browser. The choic
 ## Installing
 
 You do not need to run an installer before using the InternetExplorerDriver, though some configuration is required.
-The standalone server executable must be downloaded from the [Downloads](http://selenium-release.storage.googleapis.com/index.html) page and placed in your [PATH](http://en.wikipedia.org/wiki/PATH_(variable)).
+The standalone server executable must be downloaded from the [Downloads](https://selenium-release.storage.googleapis.com/index.html) page and placed in your [PATH](http://en.wikipedia.org/wiki/PATH_(variable)).
 
 ## Pros
 
