@@ -4,19 +4,27 @@
 
 For all versions of WebDriver:
 
-  * The Java JDK 8 (note that versions 9 & 10 are not currently supported for building Selenium). Download it from [Oracle's site](http://www.oracle.com/technetwork/java/javase/downloads/index.html) if it's not already on your computer.
-  * Python 2.7 (note that Python 3.x is not currently supported for building Selenium).
+  * The Java JDK 8 or more recent. We suggest the most recent [OpenJDK LTS version](https://adoptopenjdk.net) if it's not already on your computer.
   * The source code can be forked and/or cloned from the 
 [GitHub repository](https://github.com/SeleniumHQ/selenium). Note that the repository is several gigabytes, so if you are space or bandwidth limited consider making a [shallow clone](https://git-scm.com/docs/git-clone#git-clone---depthltdepthgt).
+  * [Bazelisk](https://github.com/bazelbuild/bazelisk). On macOS you can do this using [homebrew](https://brew.sh): `brew tap bazelbuild/tap && brew unlink bazel; brew install bazelbuild/tap/bazelisk`
 
 In addition, the InternetExplorerDriver needs some additional components and can only be fully built on Windows
 
-  * Visual Studio 2010 Professional or higher.
+  * Visual Studio 2017 Professional or higher.
   * "msbuild" should be on the PATH. This is most easily done by starting the "Visual Studio 2010 Command Prompt" from the Start menu.
 
 The build is based on rake, a well-known Ruby build tool. Provided you have all the gems required you can use that for building the project, though this isn't the recommended way to build. The bundled JRuby jar, invoked through the "go" wrapper, includes all dependencies without requiring any extra setup.
 
+## Build Systems
+
+Selenium is in the process of migrating to a new build system ([bazel](https://bazel.build)], but this process is not yet complete, and we haven't integrated this into the existing rake-based solution we use. Consequently, you will occasionally need to issue bazel commands directly.
+
 ## Building
+
+Check that you're ready to build code by running `bazel build grid`. You will need to be connected to the Net at this point, because bazel will download some necessary components. If the build is successful, you can run the standalone selenium server using `java -jar bazel-bin/java/server/src/org/openqa/selenium/grid/grid_deploy.jar`
+
+More typically, we use the `go` script in the root of the project to run our builds. For Ruby and Python, "go" is the tool to use. For other languages, bazel should be used for now.
 
 The build script will determine which parts of WebDriver will be built. When there are native components that must be built, the build file will attempt to construct them before falling back to prebuilt binaries. Assuming you have checked out the source to `$WEBDRIVER_HOME`, now:
 
@@ -47,26 +55,34 @@ The test logs are kept in the "build/test\_logs" folder.
 
 You'll get a long way with just:
 
-`go //java/server/src/org/openqa/grid/selenium:selenium //java/client/src/org/openqa/selenium:client-combined`
+`bazel build grid`
 
-That'll build the standalone "selenium server" jar and the client library too. The build output will tell you where the output files are being placed.
-
-A shortcut for just building the standalone server is:
-
-`go selenium-server-standalone`
-
-The `selenium.jar` output file will be located at `buck-out/gen/java/server/src/org/openqa/grid/selenium/selenium.jar`
-
-## Sources
-
-`//java/server/src/org/openqa/grid/selenium:selenium-server-sources` will give you some sources.
+That'll build the standalone "selenium server" jar and (incidentally) the client library too. The build output will tell you where the output files are being placed.
 
 ## Building the Android Atoms
 `./go //javascript/android-atoms:atoms`
 
 # Useful Targets
 
-All of these should be run using the "go" executable.
+For Java:
+
+| **Target** | **Purpose** |
+|:-----------|:------------|
+| `bazel build grid` | Build the standalone server |
+| `bazel test java/client/test/org/openqa/selenium/chrome` | Run the chrome tests |
+| `bazel test java/client/test/org/openqa/selenium/firefox` | Run the firefox tests |
+
+For Javascript:
+
+| **Target** | **Purpose** |
+|:-----------|:------------|
+| `bazel run javascript/atoms:test_debug_server` | Run a server on [http://localhost:2310/filez](http://localhost:2310/filez) for iterative JS development |
+| `bazel run javascript/atoms:test-chrome` | Run the JS atoms tests for Chrome |
+| `bazel run javascript/atoms:test-firefox` | Run the JS atoms tests for Firefox |
+
+### Archived Instructions
+
+All of these should be run using the "go" executable, when we re-integrate the build systems.
 
 For everything:
 
@@ -111,43 +127,12 @@ For Javascript:
 
 ## Nothing Compiles
 
-Make sure that you've got the JAVA\_HOME environment setting properly set up. In addition, make sure that you can execute "rake" "java", "jar" and "javac" from the command line. If you're on Windows, you'll also need to be able to execute "devenv". You may need to install a JDK. If a C++ component doesn't build properly on Windows, make sure that you are actually using the VS2010 version of msbuild (this might not be the case, even if you're in a VS2010 Command Prompt)
+Make sure that you've got the JAVA\_HOME environment setting properly set up. In addition, make sure that you can execute "`java`", "`jar`" and "`javac`" from the command line. If you're on Windows, you'll also need to be able to execute "`devenv`". You may need to install a JDK. If a C++ component doesn't build properly on Windows, make sure that you are actually using the VS2017 version of msbuild (this might not be the case, even if you're in a VS2017 Command Prompt)
 
-## All Firefox Tests Fail
-
-Occasionally we change the protocol of how the java code in the Firefox driver talks to the extension. The main reason why all the firefox tests fail is because the user has installed a profile called "WebDriver". This should be deleted.
-
-The following trouble-shooting steps might be useful:
-
-  1. Check that you have the latest version of the code (`svn up`)
-  1. Delete the WebDriver profile. The easiest way to do this is to start firefox using `firefox -ProfileManager`
-
-Although it was necessary in the early days of webdriver development, it is now no longer necessary to install the webdriver extension manually. Indeed, doing so is more likely to be the root of hard to track down errors. It is strongly recommended that you **do not** install the firefox extension manually
-
-## The Build Works, but It's Very Slow
-
-There have been reports of problems involving slow builds. Every test that runs does a DNS lookup to determine an alternative host name. If your network is not configured correctly, then this lookup might be very slow. To rectify this, modify the `getAlternateHostName` method in `org.openqa.selenium.environment.webserver.JettyAppServer` and hard code it to return a string that resolves to your machine that isn't "localhost"
-
-## I've Followed the Steps Above and All the Firefox Tests Still Fail
+## I've Followed the Steps and All the Tests Fail
 
 Other things to check:
 
-  * The FirefoxDriver is only compatible with Firefox 3 and above. Check that the first available version of firefox on the PATH is version 3 or later.
-  * The driver assumes that Firefox is installed in the default location for your OS. If Firefox is not in this location, then you need to set the VM property `webdriver.firefox.bin` or modify the PATH variable to include the directory with the firefox binary in it.
+  * All the browsers need the correct vendor-supported driver (eg. geckodriver, chromedriver, MS WebDriver) on the `$PATH`
+  * The driver assumes that browsers are installed in the default locations for your OS.
   * On some platforms such as Linux, Firefox is started with a shell script. There have been reports that if your installation of Firefox wraps this shell script with another one the FirefoxDriver won't work properly. Consider calling the original Firefox script.
-
-# When do the prebuilds need re-building?
-
-  * Most changes to the atoms will lead to a new cpp/IEDriver/Generated/atoms.h file.  If this is the case, the IEDriver prebuilds needs recompiling, in a Visual Studio command prompt on Windows.
-  * The iPhone driver, and ChromeDriver will also be affected by these changes, but let's be honest here, you probably aren't going to do anything about those.
-  * Any change to the C++ under cpp will either need the IEDriver, firefox-driver, or both to be rebuilt.
-
-## Building the Firefox prebuilts on Linux
-
-  * Get yourself a 64 bit machine running Ubuntu
-  1. Install the following: .... (list TBD)
-  1. run `./go firefox`
-  1. update the index to tell git that the files are modified (so you can git add them) `git update-index --no-assume-unchanged cpp/prebuilt/*/libwebdriver_firefox_*`
-
-  * use lxc to create an instance of Ubuntu for 32 bit (i386)
-  1. and repeat steps above ^
