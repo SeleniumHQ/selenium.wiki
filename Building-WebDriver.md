@@ -4,15 +4,17 @@
 
 For all versions of WebDriver:
 
-  * The Java JDK 8 or more recent. We suggest the most recent [OpenJDK LTS version](https://adoptopenjdk.net) if it's not already on your computer.
+  * The Java JDK 11 or more recent. We suggest the most recent [OpenJDK LTS version](https://adoptopenjdk.net) if it's not already on your computer.
   * The source code can be forked and/or cloned from the 
 [GitHub repository](https://github.com/SeleniumHQ/selenium). Note that the repository is several gigabytes, so if you are space or bandwidth limited consider making a [shallow clone](https://git-scm.com/docs/git-clone#git-clone---depthltdepthgt).
   * [Bazelisk](https://github.com/bazelbuild/bazelisk). On macOS you can do this using [homebrew](https://brew.sh): `brew tap bazelbuild/tap && brew unlink bazel; brew install bazelbuild/tap/bazelisk`
 
-In addition, the InternetExplorerDriver needs some additional components and can only be fully built on Windows
+In addition, the **InternetExplorerDriver** needs some additional components and can only be fully built on Windows
 
   * Visual Studio 2017 Professional or higher.
   * "msbuild" should be on the PATH. This is most easily done by starting the "Visual Studio 2010 Command Prompt" from the Start menu.
+
+**Python** builds will also need `tox` installed.
 
 The build is based on rake, a well-known Ruby build tool. Provided you have all the gems required you can use that for building the project, though this isn't the recommended way to build. The bundled JRuby jar, invoked through the "go" wrapper, includes all dependencies without requiring any extra setup.
 
