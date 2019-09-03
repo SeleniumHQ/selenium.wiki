@@ -15,7 +15,7 @@ The server expects you to have Chrome installed in the default location for each
 | Linux  | /usr/bin/google-chrome<sup>1</sup> |
 | Mac    | /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome |
 | Windows XP | %HOMEPATH%\Local Settings\Application Data\Google\Chrome\Application\chrome.exe |
-| Windows Vista | C:\Users\%USERNAME%\AppData\Local\Google\Chrome\Application\chrome.exe |
+| Windows Vista and newer | C:\Users\\%USERNAME%\AppData\Local\Google\Chrome\Application\chrome.exe |
 
 <sup>1</sup> For Linux systems, the ChromeDriver expects /usr/bin/google-chrome to be a symlink to the actual Chrome binary. See also the section on [overriding the Chrome binary location](https://sites.google.com/a/chromium.org/chromedriver/capabilities#TOC-Using-a-Chrome-executable-in-a-non-standard-location) .
 
