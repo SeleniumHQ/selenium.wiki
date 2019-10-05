@@ -24,7 +24,7 @@ Selenium is in the process of migrating to a new build system ([bazel](https://b
 
 ## Building
 
-Check that you're ready to build code by running `bazel build grid`. You will need to be connected to the Net at this point, because bazel will download some necessary components. If the build is successful, you can run the standalone selenium server using `java -jar bazel-bin/java/server/src/org/openqa/selenium/grid/selenium_server_deploy.jar`
+Check that you're ready to build code by running `bazel build grid`. You will need to be connected to the Net at this point, because bazel will download some necessary components. If the build is successful, you can run the standalone selenium server using `java -jar bazel-bin/java/server/src/org/openqa/selenium/grid/selenium_server_deploy.jar standalone`
 
 More typically, we use the `go` script in the root of the project to run our builds. For Ruby and Python, "go" is the tool to use. For other languages, bazel should be used for now.
 
