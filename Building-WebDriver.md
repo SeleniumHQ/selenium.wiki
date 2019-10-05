@@ -129,7 +129,7 @@ For Javascript:
 
 ## Nothing Compiles
 
-Make sure that you've got the JAVA\_HOME environment setting properly set up. In addition, make sure that you can execute "`java`", "`jar`" and "`javac`" from the command line. If you're on Windows, you'll also need to be able to execute "`devenv`". You may need to install a JDK. If a C++ component doesn't build properly on Windows, make sure that you are actually using the VS2017 version of msbuild (this might not be the case, even if you're in a VS2017 Command Prompt)
+Make sure that you've got the JAVA\_HOME environment setting properly set up. In addition, make sure that you can execute "`java`", "`jar`" and "`javac`" from the command line. If you're on Windows, you'll also need to be able to execute "`devenv`". You may need to install a JDK. If a C++ component doesn't build properly on Windows, make sure that you are actually using the VS2017 version of msbuild (this might not be the case, even if you're in a VS2017 Command Prompt). If a C++ component doesn't build properly on macOS, make sure XCode is updated and run `bazel clean --expunge` before retrying.
 
 ## I've Followed the Steps and All the Tests Fail
 
