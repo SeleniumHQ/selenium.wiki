@@ -92,15 +92,15 @@ If you specify capabilities that do not exist on your grid (for example, your te
 # Configuring the nodes
 
 The node can be configured in 2 different ways; one is by specifying
-command line parameters, the other is by specifying a json file.
+command-line parameters, the other is by specifying a JSON file.
 
 ## Configuring the nodes by command line
 By default, starting the node allows for concurrent use of 11
-browsers... : 5 Firefox, 5 Chrome, 1 Internet Explorer.  The maximum number of concurrent tests is set to 5 by default. To change this and other browser settings, you can pass in parameters to each -browser switch (each switch represents a node based on your parameters). If you use the -browser parameter, the default browsers will be ignored and only what you specify command line will be used.
+browsers...: 5 Firefox, 5 Chrome, 1 Internet Explorer.  The maximum number of concurrent tests is set to 5 by default. To change this and other browser settings, you can pass in parameters to each -browser switch (each switch represents a node based on your parameters). If you use the -browser parameter, the default browsers will be ignored and only what you specify command line will be used.
 ```
 -browser browserName=firefox,version=3.6,maxInstances=5,platform=LINUX
 ```
-This setting starts 5 Firefox 3.6 nodes on a linux machine.
+This setting starts 5 Firefox 3.6 nodes on a Linux machine.
 
 If your remote machine has multiple versions of Firefox you’d like to use, you can map the location of each binary to a particular version on the same machine:
 ```
@@ -115,7 +115,7 @@ Tip: If you need to provide a space somewhere in your browser parameters, then s
 ## Optional parameters
 
   * `-port 4444` (4444 is default)
-  * `-host <IP | hostname>` specify the host name or IP. usually not needed and determined automatically. For exotic network configuration, network with VPN, specifying the host might be necessary. 
+  * `-host <IP | hostname>` specify the hostname or IP. usually not needed and determined automatically. For exotic network configuration, network with VPN, specifying the host might be necessary. 
   * `-timeout 30` (300 is default) The timeout in seconds before the hub automatically releases a node that hasn't received any requests for more than the specified number of seconds. After this time, the node will be released for another test in the queue. This helps to clear client crashes without manual intervention. To remove the timeout completely, specify -timeout 0 and the hub will never release the node.
 
 > Note: This is NOT the WebDriver timeout for all ”wait for WebElement” type of commands.
@@ -131,7 +131,7 @@ chrome\_binary={path to executable binary}
 maxInstances={maximum number of browsers of this type}
 platform={WINDOWS, LINUX, MAC}
 
-  * `-registerCycle N` = how often in ms the node will try to register itself again.Allow to restart the hub without having to restart the nodes.
+  * `-registerCycle N` = how often in ms the node will try to register itself again. Allow to restart the hub without having to restart the nodes.
 
   * Really large (>50 node) Hub installations may need to increase the jetty threads by setting -DPOOL\_MAX=512 (or larger) on the java command line.
 
@@ -151,7 +151,7 @@ The browserTimeout **should** be:
 
 > java -jar selenium-server-standalone.jar -role node -nodeConfig nodeconfig.json
 
-A sample nodeconfig file for server version 3.x.x (>= beta4) can be seen at https://github.com/SeleniumHQ/selenium/blob/master/java/server/src/org/openqa/grid/common/defaults/DefaultNodeWebDriver.json
+A sample nodeconfig file for server version 3.x.x (>= beta4) can be seen at https://github.com/SeleniumHQ/selenium/blob/selenium-3.141.59/java/server/src/org/openqa/grid/common/defaults/DefaultNodeWebDriver.json
 
 A sample nodeconfig file for server version 2.x.x can be seen at
 https://github.com/SeleniumHQ/selenium/blob/selenium-2.53.0/java/server/src/org/openqa/grid/common/defaults/DefaultNode.json
@@ -162,11 +162,10 @@ Note: the `configuration { ... }` object in version 2.x.x has been flattened in 
 
 > java -jar selenium-server-standalone.jar -role hub -hubConfig hubconfig.json
 
-A sample hubconfig.json file can be seen at https://github.com/SeleniumHQ/selenium/blob/master/java/server/src/org/openqa/grid/common/defaults/DefaultHub.json
-
+A sample hubconfig.json file can be seen at https://github.com/SeleniumHQ/selenium/blob/selenium-3.141.59/java/server/src/org/openqa/grid/common/defaults/DefaultHub.json
 
 # Hub diagnostic messages
-Upon detecting anomalious usage patterns, the hub can give the following message:
+Upon detecting anomalous usage patterns, the hub can give the following message:
 ```
 Client requested session XYZ that was terminated due to REASON
 ```
