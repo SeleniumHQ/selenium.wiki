@@ -22,7 +22,7 @@ The server expects you to have Chrome installed in the default location for each
 ## Quick installation
 
 * Mac users with Homebrew installed: `brew tap homebrew/cask && brew cask install chromedriver`
-* Debian based Linux distros: `sudo apt-get install chromium-chromedriver`
+* Debian based Linux distros: `sudo apt-get install chromium-driver`
 * Windows users with Chocolatey installed: `choco install chromedriver`
 
 ## Getting Started
