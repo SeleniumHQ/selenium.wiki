@@ -19,7 +19,7 @@ Known issues can be added to the release notes.
 
 # For Java
 
-  1. Prerequisite 1: Make sure GnuPG is installed.
+  1. Prerequisite 1: Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key.
   1. Prerequisite 2: Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` section:
 ```
     <server>
@@ -33,8 +33,7 @@ Known issues can be added to the release notes.
         <password>_your-password_</password>
     </server>
 ```
-  1. Prerequisite 3: Make sure your GnuPG public key is distributed to `hkp://pgp.mit.edu`
-  1. Prerequisite 4: Make sure you can build Selenium
+  1. Prerequisite 3: Make sure you can build Selenium
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
   1. Add a git tag: `git tag selenium-3.<REVISION> hash` where "hash" refers to the revision to tag. This creates a lightweight tag, so there's no need to add a log message. You'll need to push that change to the origin repo with `git push origin --tags`
   1. Run `./go clean release-java`
