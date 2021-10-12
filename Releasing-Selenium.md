@@ -36,7 +36,7 @@ Known issues can be added to the release notes.
   1. Prerequisite 3: Make sure you can build Selenium
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
   1. Add a git tag: `git tag selenium-3.<REVISION> hash` where "hash" refers to the revision to tag. This creates a lightweight tag, so there's no need to add a log message. You'll need to push that change to the origin repo with `git push origin --tags`
-  1. Run `./go clean release-java`
+  1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
   1. Update the api docs. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
   1. Update the SeHQ downloads page with updated links, release numbers and dates
   1. Go to http://oss.sonatype.org, log in, close the staging repository.
