@@ -1,3 +1,5 @@
+**This page is outdated and unofficial, check for the latest information in the [Selenium Documentation](https://www.selenium.dev/documentation/)**
+
 # Introduction
 
 The Ruby bindings for Selenium/WebDriver are available as the [selenium-webdriver](http://rubygems.org/gems/selenium-webdriver) gem. The web page explains how to install the selenium-webdriver gem. If you're looking for a slightly higher level API built on the same technology, you may want to check out [watir](http://watir.github.io/) or [capybara](https://github.com/teamcapybara/capybara).
