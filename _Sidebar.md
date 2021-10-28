@@ -16,4 +16,5 @@
 [Releasing Selenium](https://github.com/SeleniumHQ/selenium/wiki/Releasing-Selenium) \
 [Java Dependency Management Guide](https://github.com/SeleniumHQ/selenium/wiki/Java-Dependency-Management-Guide) \
 [Commiter Git Workflow](https://github.com/SeleniumHQ/selenium/wiki/Committer-Git-Workflow) \
-[Continuous Integration](https://github.com/SeleniumHQ/selenium/wiki/Continuous-Integration)
+[Continuous Integration](https://github.com/SeleniumHQ/selenium/wiki/Continuous-Integration) \
+[TLC Meetings](https://github.com/SeleniumHQ/selenium/wiki/TLC-Meetings)
