@@ -1,19 +1,5 @@
-# For Users
+# Welcome
 
-[Main Selenium site](http://selenium.dev/) \
-[User Guide](https://selenium.dev/documentation/en/) \
-[Java Client API documentation](https://seleniumhq.github.io/selenium/docs/api/java/index.html) \
-[C# Client API documentation](https://goo.gl/uutZjZ) \
-[Python Client API documentation](https://seleniumhq.github.io/selenium/docs/api/py/index.html) \
-[Ruby Client API documentation](https://seleniumhq.github.io/selenium/docs/api/rb/index.html) \
-[JavaScript Client API documentation](https://seleniumhq.github.io/selenium/docs/api/javascript/index.html) \
-[Selenium Grid Documentation](https://github.com/SeleniumHQ/selenium/wiki/Selenium-Grid-4)
+Welcome to the Selenium Wiki. These pages are primarily intended for those who wish to contribute to the Selenium project by following the links shown under the _For Developer and Contributors_ section. Useful links for users can be seen under the _For Users_ section.
 
-# For Developers and Contributors
-
-[Getting Involved](https://github.com/SeleniumHQ/selenium/wiki/Getting-Involved) \
-[Build Instructions](https://github.com/SeleniumHQ/selenium/wiki/Build-Instructions) \
-[Releasing Selenium](https://github.com/SeleniumHQ/selenium/wiki/Releasing-Selenium) \
-[Java Dependency Management Guide](https://github.com/SeleniumHQ/selenium/wiki/Java-Dependency-Management-Guide) \
-[Commiter Git Workflow](https://github.com/SeleniumHQ/selenium/wiki/Committer-Git-Workflow) \
-[Continuous Integration](https://github.com/SeleniumHQ/selenium/wiki/Continuous-Integration)
+If you are looking for more information on using Selenium, please visit our [website](https://www.selenium.dev/) and follow us on [Twitter](https://twitter.com/seleniumhq)!
