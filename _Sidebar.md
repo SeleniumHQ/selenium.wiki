@@ -1,16 +1,13 @@
 ## Notice for Users
 This wiki is not where you want to be!
 
-Check out the links on the [Home Page](Home)
+[Visit the Home Page](Home) for more useful links
 
 ## For Developers and Contributors
 
 [Getting Involved](Getting-Involved) \
 [Build Instructions](Build-Instructions) \
 [Releasing Selenium](Releasing-Selenium) \
-[Java Dependency Management Guide](Java-Dependency-Management-Guide) \
-[Committer Git Workflow](Committer-Git-Workflow) \
-[Continuous Integration](Continuous-Integration) \
 [TLC Meetings](TLC-Meetings)
 
 ## Archived
