@@ -12,7 +12,7 @@ This wiki is not where you want to be!
 
 ## Archived
 
-Moved to [Official Documentation](https://www.selenium.dev/documentation/) \
+Moved to [Official Documentation](https://www.selenium.dev/documentation/)
 
 [Bot Style Tests](Bot-Style-Tests) \
 [Crazy Fun Build](Crazy-Fun-Build) \
@@ -24,4 +24,4 @@ Moved to [Official Documentation](https://www.selenium.dev/documentation/) \
 [Firefox Driver Internals](FirefoxDriver-Internals) \
 [Internet Explorer Driver](InternetExplorerDriver) \
 [Selenium Grid 4](Selenium-Grid-4) \
-[The Team](The-Team) \
+[The Team](The-Team)
