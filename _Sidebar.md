@@ -1,13 +1,7 @@
-## For Users
+## Notice for Users
+This wiki is not where you want to be!
 
-[Main Selenium site](http://selenium.dev/) \
-[User Guide](https://selenium.dev/documentation) \
-[Java Client API documentation](https://seleniumhq.github.io/selenium/docs/api/java/index.html) \
-[C# Client API documentation](https://goo.gl/uutZjZ) \
-[Python Client API documentation](https://seleniumhq.github.io/selenium/docs/api/py/index.html) \
-[Ruby Client API documentation](https://seleniumhq.github.io/selenium/docs/api/rb/index.html) \
-[JavaScript Client API documentation](https://seleniumhq.github.io/selenium/docs/api/javascript/index.html) \
-[Selenium Grid Documentation](https://www.selenium.dev/documentation/grid/)
+Check out the links on the [Home Page](Home)
 
 ## For Developers and Contributors
 
@@ -22,6 +16,15 @@
 ## Archived
 
 Moved to [Official Documentation](https://www.selenium.dev/documentation/) \
+
+[Bot Style Tests](Bot-Style-Tests) \
+[Crazy Fun Build](Crazy-Fun-Build) \
+[Design Patterns](Design-Patterns) \
 [Desired Capabilities](DesiredCapabilities) \
 [Developer Tips](Developer-Tips) \
-[Selenium Grid 4](Selenium-Grid-4)
+[Domain Driven Design](Domain-Driven-Design) \
+[Firefox Driver](FirefoxDriver) \
+[Firefox Driver Internals](FirefoxDriver-Internals) \
+[Internet Explorer Driver](InternetExplorerDriver) \
+[Selenium Grid 4](Selenium-Grid-4) \
+[The Team](The-Team) \
