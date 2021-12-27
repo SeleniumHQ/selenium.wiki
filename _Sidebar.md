@@ -1,7 +1,7 @@
 ## Notice for Users
 This wiki is not where you want to be!
 
-[Visit the Home Page](Home) for more useful links
+[Visit the Wiki Home](Home) for more useful links
 
 ## For Developers and Contributors
 
