@@ -2,7 +2,7 @@
 
 ## Users
 
-If you are not a developer or otherwise interested in contributing to the project at this time, 
+If you are not a Selenium developer or otherwise interested in contributing to the Selenium project at this time, 
 then this wiki is not the place for you. 
 Here are some quick links to things you might find useful:
 
