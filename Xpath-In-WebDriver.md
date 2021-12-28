@@ -17,11 +17,11 @@ This is a little abstract, so for the following piece of HTML:
 
 The following will happen:
 
-| **XPath expression** | **Number of Matches In** | | | |
-|:---------------------|:-------------------------|:|:|:|
+| **XPath expression** | **Number of Matches In** | | |
+|---------------------| --------------------------|-------------------|----|
 |                      | **HtmlUnitDriver**       | **FirefoxDriver** | **InternetExplorerDriver** |
-| //input              | 1 ("example")            | 2 | 2 |
-| //INPUT              | 0                        | 2 | 0 |
+| //input              | 1 ("example")            | 2                 | 2 |
+| //INPUT              | 0                        | 2                 | 0 |
 
 ## Matching Implicit Attributes
 
