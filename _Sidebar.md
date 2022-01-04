@@ -8,6 +8,7 @@ This wiki is not where you want to be!
 [Getting Involved](Getting-Involved) \
 [Build Instructions](Build-Instructions) \
 [Releasing Selenium](Releasing-Selenium) \
+[Updating Chromium DevTools](Updating-Chromium-DevTools) \
 [TLC Meetings](TLC-Meetings)
 
 ## Archived
