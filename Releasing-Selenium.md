@@ -60,31 +60,26 @@ Known issues can be added to the release notes.
 
 # For Ruby
 
-## selenium-webdriver
-
-  1. To release a new gem you will need to be registered as a gem owner on rubygems.org.
-    1. Bump the version number in rb/build.desc.
-    1. Update rb/CHANGES with a summary of changes since the last release.
-    1. Update docs: `rm -rf docs/api/rb && ./go //rb:docs` (you'll need the YARD gem installed)
-    1. Commit the changes.
-    1. `./go //rb:gem:release`
-    1. Bump version number in rb/build.desc to "X.X.X.dev" and commit the change.
-    1. Update the SeHQ downloads page with updated links, release numbers and dates
+**To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
+1. Bump the version number in https://github.com/SeleniumHQ/selenium/blob/trunk/rb/lib/selenium/webdriver/version.rb
+1. Update https://github.com/SeleniumHQ/selenium/blob/trunk/rb/CHANGES with a summary of changes since the last release.
+1. Run: `bazel build //rb:selenium-webdriver`
+1. Run: `gem push bazel-bin/rb/selenium-webdriver.gem`
+1. Update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html
 
 # For Python
-# To release a new version you need to be registered as a Owner/Maintener on pypi.python.org
-  1. Bump the version numbers
-    1. in setup.py
-    1. in py/README
-    1. in py/selenium/init.py
-    1. in py/selenium/webdriver/init.py
-    1. in py/docs/source/index.rst
-
-  1. check that in.
-  1. `./go py_release` ~ have your credentials stored in ~/.pypirc
-  1. Bump the version number to the next version with dev e.g. 2.(n+1).0 and commit changes
-  1. Update the SeHQ downloads page with updated links, release numbers and dates
-  1. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
+**To release a new version you need to be registered as a Owner/Maintener on pypi.python.org**
+1. Bump the version numbers
+    * in setup.py
+    * in py/README
+    * in py/selenium/init.py
+    * in py/selenium/webdriver/init.py
+    * in py/docs/source/index.rst
+1. check that in.
+1. `./go py_release` ~ have your credentials stored in ~/.pypirc
+1. Bump the version number to the next version with dev e.g. 2.(n+1).0 and commit changes
+1. Update the SeHQ downloads page with updated links, release numbers and dates
+1. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
 
 # Update API Docs for Java and python
 
