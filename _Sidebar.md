@@ -36,6 +36,7 @@ Moved to [Official Documentation](https://www.selenium.dev/documentation/)
 [Roadmap](Roadmap) \
 [Selenium Grid 4](Selenium-Grid-4) \
 [SeIDE Release Notes](SeIDE-Release-Notes) \
+[Shipping Selenium 3](Shipping-Selenium-3) \
 [The Team](The-Team) \
 [TLC Meetings](TLC-Meetings)
 
