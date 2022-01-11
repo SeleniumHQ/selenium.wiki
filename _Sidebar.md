@@ -8,8 +8,7 @@ This wiki is not where you want to be!
 [Getting Involved](Getting-Involved) \
 [Build Instructions](Build-Instructions) \
 [Releasing Selenium](Releasing-Selenium) \
-[Updating Chromium DevTools](Updating-Chromium-DevTools) \
-[TLC Meetings](TLC-Meetings)
+[Updating Chromium DevTools](Updating-Chromium-DevTools)
 
 ## Archived
 
@@ -25,4 +24,6 @@ Moved to [Official Documentation](https://www.selenium.dev/documentation/)
 [Firefox Driver Internals](FirefoxDriver-Internals) \
 [Internet Explorer Driver](InternetExplorerDriver) \
 [Selenium Grid 4](Selenium-Grid-4) \
-[The Team](The-Team)
+[The Team](The-Team) \
+[TLC Meetings](TLC-Meetings)
+
