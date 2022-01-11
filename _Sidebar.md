@@ -33,6 +33,7 @@ Moved to [Official Documentation](https://www.selenium.dev/documentation/)
 [InternetExplorerDriver Internals](InternetExplorerDriver-Internals) \
 [PageObjects](PageObjects) \
 [RemoteWebDriverServer](RemoteWebDriverServer) \
+[Roadmap](Roadmap) \
 [Selenium Grid 4](Selenium-Grid-4) \
 [SeIDE Release Notes](SeIDE-Release-Notes) \
 [The Team](The-Team) \
