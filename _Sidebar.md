@@ -15,6 +15,8 @@ This wiki is not where you want to be!
 Moved to [Official Documentation](https://www.selenium.dev/documentation/)
 
 [Bot Style Tests](Bot-Style-Tests) \
+[Buck](Buck) \
+[Continuous Integration](Continuous-Integration) \
 [Crazy Fun Build](Crazy-Fun-Build) \
 [Design Patterns](Design-Patterns) \
 [Desired Capabilities](DesiredCapabilities) \
@@ -22,8 +24,17 @@ Moved to [Official Documentation](https://www.selenium.dev/documentation/)
 [Domain Driven Design](Domain-Driven-Design) \
 [Firefox Driver](FirefoxDriver) \
 [Firefox Driver Internals](FirefoxDriver-Internals) \
+[Focus Stealing On Linux](Focus-Stealing-On-Linux) \
+[Frequently Asked Questions](Frequently-Asked-Questions) \
+[Google Summer Of Code](Google-Summer-Of-Code) \
+[Grid Platforms](Grid-Platforms) \
+[History](History) \
 [Internet Explorer Driver](InternetExplorerDriver) \
+[InternetExplorerDriver Internals](InternetExplorerDriver-Internals) \
+[PageObjects](PageObjects) \
+[RemoteWebDriverServer](RemoteWebDriverServer) \
 [Selenium Grid 4](Selenium-Grid-4) \
+[SeIDE Release Notes](SeIDE-Release-Notes) \
 [The Team](The-Team) \
 [TLC Meetings](TLC-Meetings)
 
