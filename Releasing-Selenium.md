@@ -91,7 +91,9 @@ For each component's detailed changelog, please check:
   1. Release the staged release in nexus (or drop it).
       1. If the "Release" button is not enabled, this means that the checks for the repo are still running, you can click on the activity tab to see what activities are pending. This normally takes a few minutes. 
   1. Make sure any other manual hacks you did are documented in step 5 or committed back on trunk.
-  1. Once the artifacts finally hit central (please wait till they are actually there), update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html.
+  1. Once the artifacts finally hit central (please wait till they are actually there), update the downloads page with updated links, release numbers and dates.
+      1. [Grid Server](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/downloads/list.html) 
+      1. [Bindings](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html)
 
 
 
