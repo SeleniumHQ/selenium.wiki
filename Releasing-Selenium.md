@@ -134,7 +134,8 @@ For each component's detailed changelog, please check:
 
 # Update API Docs for Java and python
 
-  1. from the root of the repo run: `./generate_api_docs.sh`
+  1. from the root of the repo run: `./generate_api_docs.sh java|rb|py`
+      1. Example: Run `./generate_api_docs.sh java` to update the Java api docs.
 
 # Areas to Improve
 
