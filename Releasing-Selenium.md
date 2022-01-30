@@ -4,22 +4,67 @@
 
 The release manager needs to evaluate if the codebase is ready for release. This normally involves some subjective judgements. A few things can be noted:
 
-  * `go test_selenium` should pass
-  * chromedriver is not part of the project. While test failures are /interesting/, they are normally not blocking. Running tests without chromedriver on your path simplifies things a bit.
+  * `go test_selenium` should pass. 
+    * These are tests for the old Selenium RC (Remote Control), while it is desirable to have them passing, it is not a blocker.
+  * ChromeDriver is not part of the project. While test failures are _interesting_, they are normally not blocking. Running tests without `chromedriver` on your path simplifies things a bit.
 
 Known issues can be added to the release notes.
 
 # For Everything
 
-  1. Gather feedback from other developers about the release: Define a time for the release, ask for release blockers and provide additional details that will help developers participate in the release process. This should be emailed to  'selenium-developers' though working on IRC alone is just fine.
+  1. Gather feedback from other developers about the release: 
+      1. Define a time for the release
+      1. Ask for release blockers and provide additional details that will help developers participate in the release process. 
+      1. This should be emailed to  'selenium-developers' though working on IRC/Matrix/Slack alone is just fine.
   1. Bump the revision numbers at the top of the Rakefile and SELENIUM_VERSION
-  1. Bump the revision number in javascript/firefox-driver/extension/install.rdf
   1. Commit version number bump.
   1. To find out the revision of the last release: `git log --tags --simplify-by-decoration --pretty="format:%ci %d %h" | sort | tail -1 | awk '{print $NF}'`. This will give you the abbreviated hashcode for the last revision.
+  1. Before running a release build, you must ensure that the `--stamp` flag is used by the build. The easiest way to do this is: `echo build --stamp >>.bazelrc.local`
+
+
+# Create a release
+
+**Skip this section if you are doing a patch release**
+
+Begin by tagging the revision you're about to release, and push that tag to GitHub.
+
+
+## GitHub Release Page
+
+* Draft a new (perhaps pre-release)
+* Make sure this release is for the tag you created earlier
+* Set the title to be whatever the release is.
+* Use `git log $PREV_RELEASE..$NEW_TAG --format=format:'* [`%h`](https://github.com/seleniumhq/selenium/commit/%H) - %s :: %an' | pbcopy`
+  to generate the list of changes. Make sure you've set
+  `$PREV_RELEASE` and `$NEW_TAG`!
+* The release notes are:
+```
+### Changelog
+
+For each component's detailed changelog, please check:
+* [Ruby](https://github.com/SeleniumHQ/selenium/blob/trunk/rb/CHANGES)
+* [Python](https://github.com/SeleniumHQ/selenium/blob/trunk/py/CHANGES)
+* [JavaScript](https://github.com/SeleniumHQ/selenium/blob/trunk/javascript/node/selenium-webdriver/CHANGES.md)
+* [Java](https://github.com/SeleniumHQ/selenium/blob/trunk/java/CHANGELOG)
+* [DotNet](https://github.com/SeleniumHQ/selenium/blob/trunk/dotnet/CHANGELOG)
+* [IEDriverServer](https://github.com/SeleniumHQ/selenium/blob/trunk/cpp/iedriverserver/CHANGELOG)
+
+### Commits in this release
+<details>
+<summary>Click to see all the commits included in this release</summary>
+
+   INSERT LIST OF CHANGES HERE!
+
+</details>
+ ```
+* Now publish the release.
 
 # For Java
 
-  1. Prerequisite 1: Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key.
+## Prerequisites
+  1. Make sure you can build Selenium
+  1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key.
+  1. Make sure you have permission to push to the OSS Sonatype repo. You will need these credentials when pushing the maven release.
   1. Prerequisite 2: Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` section:
 ```
     <server>
@@ -33,9 +78,10 @@ Known issues can be added to the release notes.
         <password>_your-password_</password>
     </server>
 ```
-  1. Prerequisite 3: Make sure you can build Selenium
+
+## Java release steps 
+
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
-  1. Add a git tag: `git tag selenium-3.<REVISION> hash` where "hash" refers to the revision to tag. This creates a lightweight tag, so there's no need to add a log message. You'll need to push that change to the origin repo with `git push origin --tags`
   1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
   1. Update the api docs. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
   1. Update the SeHQ downloads page with updated links, release numbers and dates
