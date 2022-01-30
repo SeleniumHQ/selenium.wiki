@@ -82,14 +82,16 @@ For each component's detailed changelog, please check:
 ## Java release steps 
 
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
-  1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
   1. Update the api docs. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
-  1. Update the SeHQ downloads page with updated links, release numbers and dates
+  1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
+      1. If you want more control over the release, first release the bindings by running `./go release-maven`, and follow all the    OSS Sonatype steps.
+      1. Generate the Selenium Grid server jar and other files that will be uploaded to GitHub releases by running `./go prep-release-zip`. File will be created in `build/dist`. If you are doing a patch release, upload the files to the previous major/minor GitHub release.
   1. Go to http://oss.sonatype.org, log in, close the staging repository.
   1. Test the artifacts, these are the _real_ files you will be irreversibly promoting to central. You can do this easily by cloning the repo at https://github.com/SeleniumHQ/selenium-maven-release-test and following the instructions there. (Once the staging repository has been closed you get the url to the repository by clicking on the repository. This url can be added to your project pom to test if you want to test using a different project. Remember that you may need to delete the artifacts in your local repository to make sure you re-download the staged artifacts).
   1. Promote that staged release in nexus (or drop it).
   1. Make sure any other manual hacks you did are documented in step 5 or committed back on trunk.
-  1. Once the artifacts finally hit central (please wait till they are actually there), update the maven downloads page on SeHQ. If you can't wait don't update the page, someone will notice and update it.
+  1. Once the artifacts finally hit central (please wait till they are actually there), update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html.
+
 
 
 # For .NET
