@@ -127,13 +127,13 @@ For each component's detailed changelog, please check:
     * in py/selenium/webdriver/init.py
     * in py/docs/source/index.rst
 1. check that in.
-1. `./go py_release` ~ have your credentials stored in ~/.pypirc
-1. Bump the version number to the next version with dev e.g. 2.(n+1).0 and commit changes
-1. Update the SeHQ downloads page with updated links, release numbers and dates
-1. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
+1. `bazel build //py:selenium-wheel` 
+1. `twine upload bazel-out/path/to/selenium.whl`
+1. See [Update API Docs](#update-api-docs)
 
-# Update API Docs for Java and python
+# Update API Docs
 
+For Java, Ruby and Python:
   1. from the root of the repo run: `./generate_api_docs.sh java|rb|py`
       1. Example: Run `./generate_api_docs.sh java` to update the Java api docs.
 
