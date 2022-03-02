@@ -27,7 +27,7 @@ This content is being evaluated for where it belongs
 [Logging](https://github.com/SeleniumHQ/selenium/wiki/Logging) \
 [PageFactory](https://github.com/SeleniumHQ/selenium/wiki/PageFactory) \
 [RemoteWebDriver](https://github.com/SeleniumHQ/selenium/wiki/RemoteWebDriver) \
-[Xpath In WebDriver](https://github.com/SeleniumHQ/selenium/wiki/Xpath-In-WebDriver) \
+[Xpath In WebDriver](https://github.com/SeleniumHQ/selenium/wiki/Xpath-In-WebDriver)
 
 ## Archived
 
