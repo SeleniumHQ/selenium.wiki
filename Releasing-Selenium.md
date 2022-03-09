@@ -126,7 +126,8 @@ For each component's detailed changelog, please check:
     * in py/selenium/init.py
     * in py/selenium/webdriver/init.py
     * in py/docs/source/index.rst
-1. check that in.
+1. update py/CHANGES file
+1. Commit/push
 1. `bazel build //py:selenium-wheel` 
 1. `twine upload bazel-out/path/to/selenium.whl`
 1. See [Update API Docs](#update-api-docs)
