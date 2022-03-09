@@ -129,7 +129,7 @@ For each component's detailed changelog, please check:
 1. update py/CHANGES file
 1. Commit/push
 1. `bazel build //py:selenium-wheel` 
-1. `twine upload bazel-out/path/to/selenium.whl`
+1. `twine upload bazel-bin/py/selenium-4.x.y-py3-none-any.whl `
 1. See [Update API Docs](#update-api-docs)
 
 # Update API Docs
