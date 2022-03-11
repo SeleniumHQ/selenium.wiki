@@ -20,7 +20,7 @@ The build is based on rake, a well-known Ruby build tool. Provided you have all 
 
 ## Build Systems
 
-Selenium is in the process of migrating to a new build system ([bazel](https://bazel.build)], but this process is not yet complete, and we haven't integrated this into the existing rake-based solution we use. Consequently, you will occasionally need to issue bazel commands directly.
+Selenium is in the process of migrating to a new build system [bazel](https://bazel.build)], but this process is not yet complete, and we haven't integrated this into the existing rake-based solution we use. Consequently, you will occasionally need to issue bazel commands directly.
 
 ## Building
 
