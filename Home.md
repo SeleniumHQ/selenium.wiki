@@ -7,7 +7,7 @@ then this wiki is not the place for you.
 Here are some quick links to things you might find useful:
 
 [Main Selenium site](http://selenium.dev/) \
-[Selenium Twitter](https://twitter.com/seleniumhq)
+[Selenium Twitter](https://twitter.com/seleniumhq) \
 [User Guide](https://selenium.dev/documentation) \
 [Java Client API documentation](https://seleniumhq.github.io/selenium/docs/api/java/index.html) \
 [C# Client API documentation](https://goo.gl/uutZjZ) \
