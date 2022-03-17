@@ -4,9 +4,9 @@
 
 The release manager needs to evaluate if the codebase is ready for release. This normally involves some subjective judgements. A few things can be noted:
 
-  * `go test_selenium` should pass. 
-    * These are tests for the old Selenium RC (Remote Control), while it is desirable to have them passing, it is not a blocker.
-  * ChromeDriver is not part of the project. While test failures are _interesting_, they are normally not blocking. Running tests without `chromedriver` on your path simplifies things a bit.
+* `go test_selenium` should pass. 
+  * These are tests for the old Selenium RC (Remote Control), while it is desirable to have them passing, it is not a blocker.
+* ChromeDriver is not part of the project. Test failures are normally not blocking. Running tests without `chromedriver` on your path simplifies things a bit.
 
 Known issues can be added to the release notes.
 
@@ -62,10 +62,12 @@ For each component's detailed changelog, please check:
 # For Java
 
 ## Prerequisites
-  1. Make sure you can build Selenium
-  1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key.
-  1. Make sure you have permission to push to the OSS Sonatype repo. You will need these credentials when pushing the maven release.
-  1. Prerequisite 2: Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` section:
+
+1. You can build Selenium (e.g. `bazel build grid`)
+1. Make sure you have an account and permissions to the OSS Sonatype repo. If you do not have an user yet, please go through the [initial setup](https://central.sonatype.org/publish/publish-guide/#initial-setup). When creating the Jira ticket to request push access, follow this [ticket example](https://issues.sonatype.org/browse/OSSRH-61743).
+1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key.
+1. Make sure you have permission to push to the OSS Sonatype repo. You will need these credentials when pushing the maven release.
+1. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` section:
 ```
     <server>
         <id>sonatype-nexus-snapshots</id>
@@ -82,7 +84,7 @@ For each component's detailed changelog, please check:
 ## Java release steps 
 
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
-  1. Update the api docs. See [Update API Docs for Java and python](#update-api-docs)
+  1. Update the API docs. See [Update API Docs](#update-api-docs)
   1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
       1. If you want more control over the release, first release the bindings by running `./go publish-maven`, and follow all the OSS Sonatype steps.
       1. Generate the Selenium Grid server jar and other files that will be uploaded to GitHub releases by running `./go prep-release-zip`. File will be created in `build/dist`. If you are doing a patch release, upload the files to the previous major/minor GitHub release.
