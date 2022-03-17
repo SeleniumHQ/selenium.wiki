@@ -82,7 +82,7 @@ For each component's detailed changelog, please check:
 ## Java release steps 
 
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
-  1. Update the api docs. See [Update API Docs for Java and python](#update-api-docs-for-java-and-python)
+  1. Update the api docs. See [Update API Docs for Java and python](#update-api-docs)
   1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
       1. If you want more control over the release, first release the bindings by running `./go publish-maven`, and follow all the OSS Sonatype steps.
       1. Generate the Selenium Grid server jar and other files that will be uploaded to GitHub releases by running `./go prep-release-zip`. File will be created in `build/dist`. If you are doing a patch release, upload the files to the previous major/minor GitHub release.
@@ -137,7 +137,3 @@ For each component's detailed changelog, please check:
 For Java, Ruby and Python:
   1. from the root of the repo run: `./generate_api_docs.sh java|rb|py`
       1. Example: Run `./generate_api_docs.sh java` to update the Java api docs.
-
-# Areas to Improve
-
-  * We should really automate the version number bumps.
