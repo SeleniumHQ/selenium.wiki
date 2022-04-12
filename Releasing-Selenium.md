@@ -10,7 +10,7 @@ The release manager needs to evaluate if the codebase is ready for release. This
 
 Known issues can be added to the release notes.
 
-# For Everything
+# General
 
   1. Gather feedback from other developers about the release: 
       1. Define a time for the release
@@ -59,7 +59,7 @@ For each component's detailed changelog, please check:
  ```
 * Now publish the release.
 
-# For Java
+# Java
 
 ## Prerequisites
 
@@ -81,7 +81,7 @@ For each component's detailed changelog, please check:
     </server>
 ```
 
-## Java release steps 
+## Release steps 
 
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
   1. Update the API docs. See [Update API Docs](#update-api-docs)
@@ -97,9 +97,8 @@ For each component's detailed changelog, please check:
       1. [Grid Server](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/downloads/list.html) 
       1. [Bindings](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html)
 
-
-
-# For .NET
+# .NET
+**To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org).**
 
   1. Verify the build number is correct in dotnet/build.desc
   1. Verify the build number is correct in the AssemblyVersion and AssemblyFileVersion attributes in the AssemblyInfo.cs file of each of the following projects:
@@ -111,8 +110,7 @@ For each component's detailed changelog, please check:
   1. Upload the selenium-dotnet-xx.zip file from build/dotnet to the downloads page.
   1. Update the SeHQ downloads page with updated links, release numbers and dates
 
-# For Ruby
-
+# Ruby
 **To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
 1. Bump the version number in https://github.com/SeleniumHQ/selenium/blob/trunk/rb/lib/selenium/webdriver/version.rb
 1. Update https://github.com/SeleniumHQ/selenium/blob/trunk/rb/CHANGES with a summary of changes since the last release.
@@ -120,8 +118,8 @@ For each component's detailed changelog, please check:
 1. Run: `gem push bazel-bin/rb/selenium-webdriver.gem`
 1. Update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html
 
-# For Python
-**To release a new version you need to be registered as a Owner/Maintener on pypi.python.org**
+# Python
+**To release a new version you need to be registered as a Owner/Maintainer on pypi.python.org**
 1. Bump the version numbers
     * in setup.py
     * in py/README
@@ -133,6 +131,13 @@ For each component's detailed changelog, please check:
 1. `bazel build //py:selenium-wheel` 
 1. `twine upload bazel-bin/py/selenium-4.x.y-py3-none-any.whl `
 1. See [Update API Docs](#update-api-docs)
+
+# JavaScript
+**To release a new version you need to be registered as a Owner/Maintainer on [npmjs](https://npmjs.com/)**
+1. Bump the version number in javascript/node/selenium-webdriver/package.json
+1. update changes in javascript/node/selenium-webdriver/CHANGES.md
+1. Commit/push
+1. `bazel run //javascript/node/selenium-webdriver:selenium-webdriver.publish`
 
 # Update API Docs
 
