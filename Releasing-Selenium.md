@@ -168,6 +168,9 @@ For Java, Ruby and Python:
       1. Example: Run `./generate_api_docs.sh java` to update the Java api docs.
 
 # IE Driver Server
+1. Update Atoms (optional)
+   * `bazel build //javascript/ie-driver:header`
+   * copy `bazel-bin/javascript/ie-driver/atoms.h` to `cpp/iedriver/Generated` directory
 1. Open cpp/IEDriverServer.sln in Visual Studio 2019
 2. In Solution Explorer tab, right click IEDriver/Resource Files/IEDriver.rc & view code
 3. Update version number in 4 places: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion`
