@@ -137,6 +137,7 @@ For each component's detailed changelog, please check:
 1. Bump the version number in javascript/node/selenium-webdriver/package.json
 1. update changes in javascript/node/selenium-webdriver/CHANGES.md
 1. Commit/push
+1. Make sure you are authenticated to `npmjs.com`. You can do that with `npm adduser`
 1. `bazel run //javascript/node/selenium-webdriver:selenium-webdriver.publish`
 
 # Update API Docs
