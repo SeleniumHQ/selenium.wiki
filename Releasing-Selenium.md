@@ -166,3 +166,15 @@ For each component's detailed changelog, please check:
 For Java, Ruby and Python:
   1. from the root of the repo run: `./generate_api_docs.sh java|rb|py`
       1. Example: Run `./generate_api_docs.sh java` to update the Java api docs.
+
+# IE Driver Server
+1. Open cpp/IEDriverServer.sln in Visual Studio 2019
+2. In Solution Explorer tab, right click IEDriver/Resource Files/IEDriver.rc & view code
+3. Update version number in 4 places: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion`
+4. In Solution Explorer tab, right click IEDriverServer/Resource Files/IEDriverServer.rc & view code
+3. Update version number in 4 places: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion`
+1. Solution Configurations Dropdown in toolbar at top, select `Release`, 
+1. In Solution Platform Dropdown, select `x64` & in Build menu, select `Build Solution`
+1. In Solution Platform Dropdown, select `x86` & in Build menu, select `Build Solution`
+1. In build/cpp/x64/Release/IEDriverServer.exe compress file as `IEDriverServer_x64_x.y.z.zip` & upload it to Github Release
+1. In build/cpp/Win32/Release/IEDriverServer.exe compress file as `IEDriverServer_Win32_x.y.z.zip` & upload it to Github Release
