@@ -119,7 +119,8 @@ For each component's detailed changelog, please check:
 1. Update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html
 
 # Python
-**To release a new version you need to be registered as a Owner/Maintainer on pypi.python.org**
+**To release a new version you need to be registered as a Owner/Maintainer on pypi.python.org and have run `pip install twine`** 
+
 1. Bump the version numbers
     * in setup.py
     * in py/README
@@ -128,8 +129,8 @@ For each component's detailed changelog, please check:
     * in py/docs/source/index.rst
 1. update py/CHANGES file
 1. Commit/push
-1. `bazel build //py:selenium-wheel` 
-1. `twine upload bazel-bin/py/selenium-4.x.y-py3-none-any.whl `
+1. `bazel build //py:selenium-wheel //py:selenium-sdist` 
+1. `twine upload bazel-bin/py/selenium-4.x.y-py3-none-any.whl bazel-bin/py/selenium-4.x.y.tar.gz`
 1. See [Update API Docs](#update-api-docs)
 
 # JavaScript
