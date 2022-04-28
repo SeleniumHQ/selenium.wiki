@@ -100,15 +100,35 @@ For each component's detailed changelog, please check:
 # .NET
 **To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org).**
 
-  1. Verify the build number is correct in dotnet/build.desc
-  1. Verify the build number is correct in the AssemblyVersion and AssemblyFileVersion attributes in the AssemblyInfo.cs file of each of the following projects:
-    * Selenium.Core
-    * Selenium.WebDriverBackedSelenium
-    * WebDriver
-    * WebDriver.Support
-  1. Run `go clean //dotnet:release`. Note that this will require you to have the [.NET documentation generation tools](http://shfb.codeplex.com) installed.
-  1. Upload the selenium-dotnet-xx.zip file from build/dotnet to the downloads page.
-  1. Update the SeHQ downloads page with updated links, release numbers and dates
+  1. is correct and ASSEMBLY_INFORMATIONAL_VERSION matches major version in 
+  1. In dotnet/selenium-dotnet-version.bzl
+     * Verify the SE_VERSION matches major/minor/patch 
+     * Verify ASSEMBLY_VERSION matches major Selenium version with minor, patch and build set to zero
+     * Verify ASSEMBLY_INFORMATIONAL_VERSION matches major Selenium version
+  1. Build assets:
+     * `bazel build //dotnet/src/webdriver:package`
+     * `bazel build //dotnet/src/webdriverbackedselenium:package`
+     * `bazel build //dotnet/src/support:package`
+     * `bazel build //dotnet/src/webdriver:package-strongnamed`
+     * `bazel build //dotnet/src/webdriverbackedselenium:package-strongnamed`
+     * `bazel build //dotnet/src/support:package-strongnamed`
+  1. Locate assets: 
+     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.nupkg
+     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.snupkg
+     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriverBackedSelenium.x.y.z.nupkg
+     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriverBackedSelenium.x.y.z.snupkg
+     * bazel-bin/dotnet/src/support/Selenium.Support.x.y.z.nupkg
+     * bazel-bin/dotnet/src/support/Selenium.Support.x.y.z.snupkg
+     * bazel-bin/dotnet/src/support/Selenium.WebDriver.StrongNamed.x.y.z.nupkg
+     * bazel-bin/dotnet/src/support/Selenium.WebDriverBackedSelenium.StrongNamed.x.y.z.nupkg
+     * bazel-bin/dotnet/src/support/Selenium.Support.StrongNamed.x.y.z.nupkg
+
+  1. Copy non-StringNamed assets to single folder & add to zip file: `selenium-dotnet-x.y.z.zip`
+  1. Copy StrongNamed assets to single folder & add to zip file: `selenium-dotnet-strongnamed-x.y.z.zip`
+  1. Upload both zip files to Selenium Release directory on Github
+  1. Push to Nuget:
+     * `.\third_party\dotnet\nuget\NuGet.exe push .\bazel-bin\dotnet\src\webdriver\Selenium.WebDriver.x.y.z.nupkg -ApiKey XXXYYYZZZAAA -Source https://nuget.org`
+     * `.\third_party\dotnet\nuget\NuGet.exe push .\bazel-bin\dotnet\src\support\Selenium.Support.x.y.z.nupkg -ApiKey XXXYYYZZZAAA -Source https://nuget.org`
 
 # Ruby
 **To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
