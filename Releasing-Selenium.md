@@ -150,6 +150,7 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
     * in py/selenium/init.py
     * in py/selenium/webdriver/init.py
     * in py/docs/source/index.rst
+    * for major/minor releases, in py/docs/source/conf.py
 1. update py/CHANGES file
 1. Commit/push
 1. `bazel build //py:selenium-wheel //py:selenium-sdist` 
