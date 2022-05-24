@@ -84,6 +84,7 @@ For each component's detailed changelog, please check:
 ## Release steps 
 
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
+  1. Bump version numbers in the [Rakefile](https://github.com/SeleniumHQ/selenium/blob/trunk/Rakefile#L53-L59) and in [version.bzl](https://github.com/SeleniumHQ/selenium/blob/trunk/java/version.bzl).
   1. Update the API docs. See [Update API Docs](#update-api-docs)
   1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
       1. If you want more control over the release, first release the bindings by running `./go publish-maven`, and follow all the OSS Sonatype steps.
