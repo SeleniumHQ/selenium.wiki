@@ -65,7 +65,7 @@ For each component's detailed changelog, please check:
 
 1. You can build Selenium (e.g. `bazel build grid`)
 1. Make sure you have an account and permissions to the OSS Sonatype repo. If you do not have an user yet, please go through the [initial setup](https://central.sonatype.org/publish/publish-guide/#initial-setup). When creating the Jira ticket to request push access, follow this [ticket example](https://issues.sonatype.org/browse/OSSRH-61743).
-1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key.
+1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
 1. Make sure you have permission to push to the OSS Sonatype repo. You will need these credentials when pushing the maven release.
 1. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` section:
 ```
@@ -89,12 +89,14 @@ For each component's detailed changelog, please check:
   1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
       1. If you want more control over the release, first release the bindings by running `./go publish-maven`, and follow all the OSS Sonatype steps.
       1. Generate the Selenium Grid server jar and other files that will be uploaded to GitHub releases by running `./go prep-release-zip`. File will be created in `build/dist`. If you are doing a patch release, upload the files to the previous major/minor GitHub release.
-  1. Go to http://oss.sonatype.org, log in, close the staging repository with a meaningful message.
-  1. Test the artifacts, these are the _real_ files you will be irreversibly promoting to central. You can do this easily by cloning the repo at https://github.com/SeleniumHQ/selenium-maven-release-test and following the instructions there. (Once the staging repository has been closed you get the url to the repository by clicking on the repository. This url can be added to your project pom to test if you want to test using a different project. Remember that you may need to delete the artifacts in your local repository to make sure you re-download the staged artifacts).
-  1. Release the staged release in nexus (or drop it).
+  1. Go to http://oss.sonatype.org, log in, and check that the contents are complete (JARs are there, as well as the signed files). If the contents are looking good, close the staging repository with a meaningful message 
+
+![image](https://user-images.githubusercontent.com/5992658/171149416-2b66b1bb-58a2-4626-92ad-d4e516d46a5f.png).
+
+  6. Release the staged release in nexus (or drop it).
       1. If the "Release" button is not enabled, this means that the checks for the repo are still running, you can click on the activity tab to see what activities are pending. This normally takes a few minutes. 
-  1. Make sure any other manual hacks you did are documented in step 5 or committed back on trunk.
-  1. Once the artifacts finally hit central (please wait till they are actually there), update the downloads page with updated links, release numbers and dates.
+  7. Make sure any other manual hacks you did are documented in step 5 or committed back on trunk.
+  8. Once the artifacts finally hit central (please wait till they are actually there), update the downloads page with updated links, release numbers and dates.
       1. [Grid Server](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/downloads/list.html) 
       1. [Bindings](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html)
 
