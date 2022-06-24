@@ -19,7 +19,6 @@ Known issues can be added to the release notes.
   1. Bump the revision numbers at the top of the Rakefile and SELENIUM_VERSION
   1. Commit version number bump.
   1. To find out the revision of the last release: `git log --tags --simplify-by-decoration --pretty="format:%ci %d %h" | sort | tail -1 | awk '{print $NF}'`. This will give you the abbreviated hashcode for the last revision.
-  1. Before running a release build, you must ensure that the `--stamp` flag is used by the build. The easiest way to do this is: `echo build --stamp >>.bazelrc.local`
 
 
 # Create a release
@@ -86,6 +85,7 @@ For each component's detailed changelog, please check:
   1. Update the Java CHANGELOG under `java/CHANGELOG`. Do this by finding the revision number of the last release and running `git log oldRev..HEAD >> java/CHANGELOG`. You'll then need to edit the file by hand.
   1. Bump version numbers in the [Rakefile](https://github.com/SeleniumHQ/selenium/blob/trunk/Rakefile#L53-L59) and in [version.bzl](https://github.com/SeleniumHQ/selenium/blob/trunk/java/version.bzl).
   1. Update the API docs. See [Update API Docs](#update-api-docs)
+  1. Ensure that the `--stamp` flag is used by the build. The easiest way to do this is: `echo build --stamp >>.bazelrc.local`
   1. Run `./go clean release-java` (this will build and upload everything to sonatype.org and generate the files to upload to GitHub releases)
       1. If you want more control over the release, first release the bindings by running `./go publish-maven`, and follow all the OSS Sonatype steps.
       1. Generate the Selenium Grid server jar and other files that will be uploaded to GitHub releases by running `./go prep-release-zip`. File will be created in `build/dist`. If you are doing a patch release, upload the files to the previous major/minor GitHub release.
@@ -99,6 +99,7 @@ For each component's detailed changelog, please check:
   8. Once the artifacts finally hit central (please wait till they are actually there), update the downloads page with updated links, release numbers and dates.
       1. [Grid Server](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/downloads/list.html) 
       1. [Bindings](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html)
+  9. Remove the stamp from `.bazelrc.local` if added earlier to improve bazel caching
 
 # .NET
 **To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org).**
@@ -110,20 +111,15 @@ For each component's detailed changelog, please check:
      * Verify ASSEMBLY_INFORMATIONAL_VERSION matches major Selenium version
   1. Build assets:
      * `bazel build //dotnet/src/webdriver:package`
-     * `bazel build //dotnet/src/webdriverbackedselenium:package`
      * `bazel build //dotnet/src/support:package`
      * `bazel build //dotnet/src/webdriver:package-strongnamed`
-     * `bazel build //dotnet/src/webdriverbackedselenium:package-strongnamed`
      * `bazel build //dotnet/src/support:package-strongnamed`
   1. Locate assets: 
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.nupkg
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.snupkg
-     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriverBackedSelenium.x.y.z.nupkg
-     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriverBackedSelenium.x.y.z.snupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.x.y.z.nupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.x.y.z.snupkg
      * bazel-bin/dotnet/src/support/Selenium.WebDriver.StrongNamed.x.y.z.nupkg
-     * bazel-bin/dotnet/src/support/Selenium.WebDriverBackedSelenium.StrongNamed.x.y.z.nupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.StrongNamed.x.y.z.nupkg
 
   1. Copy non-StringNamed assets to single folder & add to zip file: `selenium-dotnet-x.y.z.zip`
