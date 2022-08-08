@@ -104,7 +104,6 @@ For each component's detailed changelog, please check:
 # .NET
 **To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org).**
 
-  1. is correct and ASSEMBLY_INFORMATIONAL_VERSION matches major version in 
   1. In dotnet/selenium-dotnet-version.bzl
      * Verify the SE_VERSION matches major/minor/patch 
      * Verify ASSEMBLY_VERSION matches major Selenium version with minor, patch and build set to zero
