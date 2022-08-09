@@ -121,7 +121,7 @@ For each component's detailed changelog, please check:
      * bazel-bin/dotnet/src/support/Selenium.WebDriver.StrongNamed.x.y.z.nupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.StrongNamed.x.y.z.nupkg
 
-  1. Copy non-StringNamed assets to single folder & add to zip file: `selenium-dotnet-x.y.z.zip`
+  1. Copy non-StrongNamed assets to single folder & add to zip file: `selenium-dotnet-x.y.z.zip`
   1. Copy StrongNamed assets to single folder & add to zip file: `selenium-dotnet-strongnamed-x.y.z.zip`
   1. Upload both zip files to Selenium Release directory on Github
   1. Push to Nuget:
