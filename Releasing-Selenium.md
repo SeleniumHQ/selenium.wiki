@@ -100,6 +100,7 @@ For each component's detailed changelog, please check:
       1. [Grid Server](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/downloads/list.html) 
       1. [Bindings](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html)
   9. Remove the stamp from `.bazelrc.local` if added earlier to improve bazel caching
+  10. Head to the Java examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/java/pom.xml#L12) through a pull request and verify that all examples still work. Do the same for [Kotlin](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/kotlin/pom.xml#L17)
 
 # .NET
 **To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org).**
@@ -127,6 +128,8 @@ For each component's detailed changelog, please check:
   1. Push to Nuget:
      * `.\third_party\dotnet\nuget\NuGet.exe push .\bazel-bin\dotnet\src\webdriver\Selenium.WebDriver.x.y.z.nupkg -ApiKey XXXYYYZZZAAA -Source https://nuget.org`
      * `.\third_party\dotnet\nuget\NuGet.exe push .\bazel-bin\dotnet\src\support\Selenium.Support.x.y.z.nupkg -ApiKey XXXYYYZZZAAA -Source https://nuget.org`
+  1. Head to the .NET examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/dotnet/SeleniumDocs/SeleniumDocs.csproj#L13) through a pull request and verify that all examples still work.
+
 
 # Ruby
 **To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
@@ -135,6 +138,7 @@ For each component's detailed changelog, please check:
 1. Run: `bazel build //rb:selenium-webdriver`
 1. Run: `gem push bazel-bin/rb/selenium-webdriver.gem`
 1. Update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html
+1. Head to the Ruby examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/ruby/Gemfile#L10) through a pull request and verify that all examples still work.
 
 # Python
 **To release a new version you need to be registered as a Owner/Maintainer on pypi.python.org** 
@@ -154,6 +158,8 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
 1. `bazel build //py:selenium-wheel //py:selenium-sdist` 
 1. `twine upload bazel-bin/py/selenium-4.x.y-py3-none-any.whl bazel-bin/py/selenium-4.x.y.tar.gz`
 1. See [Update API Docs](#update-api-docs)
+1. Head to the Python examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/python/requirements.txt#L1) through a pull request and verify that all examples still work.
+
 
 # JavaScript
 **To release a new version you need to be registered as a Owner/Maintainer on [npmjs](https://npmjs.com/)**
@@ -162,6 +168,7 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
 1. Commit/push
 1. Make sure you are authenticated to `npmjs.com`. You can do that with `npm adduser`
 1. `bazel run //javascript/node/selenium-webdriver:selenium-webdriver.publish`
+1. Head to the JavaScript examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/javascript/package.json#L10) through a pull request and verify that all examples still work.
 
 # Update API Docs
 
