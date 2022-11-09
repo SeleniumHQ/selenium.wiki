@@ -135,8 +135,7 @@ For each component's detailed changelog, please check:
 **To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
 1. Bump the version number in https://github.com/SeleniumHQ/selenium/blob/trunk/rb/lib/selenium/webdriver/version.rb
 1. Update https://github.com/SeleniumHQ/selenium/blob/trunk/rb/CHANGES with a summary of changes since the last release.
-1. Run: `bazel build //rb:selenium-webdriver`
-1. Run: `gem push bazel-bin/rb/selenium-webdriver.gem`
+1. Run: `bazel run //rb:selenium-webdriver-release`
 1. Update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html
 1. Head to the Ruby examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/ruby/Gemfile#L10) through a pull request and verify that all examples still work.
 
