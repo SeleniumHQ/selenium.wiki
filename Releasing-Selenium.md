@@ -142,6 +142,8 @@ For each component's detailed changelog, please check:
 # Python
 **To release a new version you need to be registered as a Owner/Maintainer on pypi.python.org** 
 
+[Create a token on pypi](https://pypi.org/help/#apitoken) and put it in your .pypirc file.
+
 Make sure you have installed `twine` and it is available on your PATH (`pip install twine`)
 
 1. Bump the version numbers
