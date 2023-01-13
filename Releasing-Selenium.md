@@ -100,7 +100,9 @@ For each component's detailed changelog, please check:
       1. [Grid Server](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/downloads/list.html) 
       1. [Bindings](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html)
   9. Remove the stamp from `.bazelrc.local` if added earlier to improve bazel caching
-  10. Head to the Java examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/java/pom.xml#L12) through a pull request and verify that all examples still work. Do the same for [Kotlin](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/kotlin/pom.xml#L17)
+  10. Head to the Java examples in our documentation, update the [maven version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/java/pom.xml) and
+[gradle version](https://github.com/silentsoft/seleniumhq.github.io/blob/trunk/examples/java/build.gradle)
+through a pull request and verify that all examples still work. Do the same for [Kotlin](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/kotlin/pom.xml#L17)
 
 # .NET
 **To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org).**
