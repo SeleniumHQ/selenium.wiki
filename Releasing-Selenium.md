@@ -121,7 +121,7 @@ through a pull request and verify that all examples still work. Do the same for 
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.snupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.x.y.z.nupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.x.y.z.snupkg
-     * bazel-bin/dotnet/src/support/Selenium.WebDriver.StrongNamed.x.y.z.nupkg
+     * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.StrongNamed.x.y.z.nupkg
      * bazel-bin/dotnet/src/support/Selenium.Support.StrongNamed.x.y.z.nupkg
 
   1. Copy non-StrongNamed assets to single folder & add to zip file: `selenium-dotnet-x.y.z.zip`
