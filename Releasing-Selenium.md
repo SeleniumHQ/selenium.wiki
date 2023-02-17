@@ -4,11 +4,13 @@
 
 The release manager needs to evaluate if the codebase is ready for release. This normally involves some subjective judgements. A few things can be noted:
 
-* `go test_selenium` should pass. 
-  * These are tests for the old Selenium RC (Remote Control), while it is desirable to have them passing, it is not a blocker.
-* ChromeDriver is not part of the project. Test failures are normally not blocking. Running tests without `chromedriver` on your path simplifies things a bit.
-
-Known issues can be added to the release notes.
+* Tests should be passing for Chrome and Firefox.
+* If some test(s) is failing on the CI, execute it locally to determine to confirm its status. 
+* When you confirm a test failing
+  * Determine if the failure is related to the browser/driver. If so, report it to the vendor.
+  * Related to Selenium, try to fix the bug but if not possible, check if it blocks the release or not.
+* There is no need to have `ChromeDriver` or `GeckoDriver` on the `PATH`, as Selenium Manager is taking care of that.
+* Known issues should be added to the release notes.
 
 # General
 
@@ -16,7 +18,12 @@ Known issues can be added to the release notes.
       1. Define a time for the release
       1. Ask for release blockers and provide additional details that will help developers participate in the release process. 
       1. This should be emailed to  'selenium-developers' though working on IRC/Matrix/Slack alone is just fine.
-  1. Bump the revision numbers at the top of the Rakefile and SELENIUM_VERSION
+  1. Determine if Selenium Manager needs to be updated for the release. If so:
+      1. Execute the Selenium Manager [build workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/build-selenium-manager.yml).
+      1. Download the artifacts via `curl` or `wget`, take into account that you will need a token. Easiest is to use [GitHub CLI](https://docs.github.com/en/actions/managing-workflow-runs/downloading-workflow-artifacts?tool=cli). To use GitHub CLI you need to be inside the project's directory so the Git info is available. 
+      1. Downloaded files need to be uncompressed. If you used GitHub CLI, the `.exe` will be already uncompressed, but the macOS and Linux will be inside a `.tar` file. Use the following command to have them uncompressed `tar -xvf selenium-manager.tar`. 
+      1. Take the uncompressed files and replace the ones present on the [`manager`](https://github.com/SeleniumHQ/selenium/tree/trunk/common/manager) directory.
+  1. Bump the revision numbers at the top of the `Rakefile` and SELENIUM_VERSION
   1. Commit version number bump.
   1. To find out the revision of the last release: `git log --tags --simplify-by-decoration --pretty="format:%ci %d %h" | sort | tail -1 | awk '{print $NF}'`. This will give you the abbreviated hashcode for the last revision.
 
