@@ -183,8 +183,10 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
 # Update API Docs
 
 For Java, Ruby and Python:
-  1. from the root of the repo run: `./generate_api_docs.sh java|rb|py`
+  1. From the root of the repo run: `./generate_api_docs.sh java|rb|py`
       1. Example: Run `./generate_api_docs.sh java` to update the Java api docs.
+  1. For the dotnet docs, you need to do that on a Windows machine for now, with the following command in `PowerShell`
+      1. `sh .\generate_api_docs.sh dotnet`
 
 # IE Driver Server
 1. Update Atoms (optional)
