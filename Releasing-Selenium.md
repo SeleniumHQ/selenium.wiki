@@ -1,5 +1,3 @@
-
-
 # Release criteria
 
 The release manager needs to evaluate if the codebase is ready for release. This normally involves some subjective judgements. A few things can be noted:
@@ -119,10 +117,10 @@ through a pull request and verify that all examples still work. Do the same for 
      * Verify ASSEMBLY_VERSION matches major Selenium version with minor, patch and build set to zero
      * Verify ASSEMBLY_INFORMATIONAL_VERSION matches major Selenium version
   1. Build assets:
-     * `bazel build //dotnet/src/webdriver:package`
-     * `bazel build //dotnet/src/support:package`
-     * `bazel build //dotnet/src/webdriver:package-strongnamed`
-     * `bazel build //dotnet/src/support:package-strongnamed`
+     * `bazel build --stamp //dotnet/src/webdriver:package`
+     * `bazel build --stamp //dotnet/src/support:package`
+     * `bazel build --stamp //dotnet/src/webdriver:package-strongnamed`
+     * `bazel build --stamp //dotnet/src/support:package-strongnamed`
   1. Locate assets: 
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.nupkg
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.snupkg
@@ -144,7 +142,7 @@ through a pull request and verify that all examples still work. Do the same for 
 **To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
 1. Bump the version number in https://github.com/SeleniumHQ/selenium/blob/trunk/rb/lib/selenium/webdriver/version.rb
 1. Update https://github.com/SeleniumHQ/selenium/blob/trunk/rb/CHANGES with a summary of changes since the last release.
-1. Run: `bazel run //rb:selenium-webdriver-release`
+1. Run: `bazel run --stamp //rb:selenium-webdriver-release`
 1. Update the downloads page with updated links, release numbers and dates — https://github.com/SeleniumHQ/seleniumhq.github.io/blob/dev/website_and_docs/layouts/partials/selenium-clients-and-webdriver-bindings.html
 1. Head to the Ruby examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/ruby/Gemfile#L10) through a pull request and verify that all examples still work.
 
@@ -165,7 +163,7 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
     * for major/minor releases, in py/docs/source/conf.py
 1. update py/CHANGES file
 1. Commit/push
-1. `bazel build //py:selenium-wheel //py:selenium-sdist` 
+1. `bazel build --stamp //py:selenium-wheel //py:selenium-sdist` 
 1. `twine upload bazel-bin/py/selenium-4.x.y-py3-none-any.whl bazel-bin/py/selenium-4.x.y.tar.gz`
 1. See [Update API Docs](#update-api-docs)
 1. Head to the Python examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/python/requirements.txt#L1) through a pull request and verify that all examples still work.
@@ -177,7 +175,7 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
 1. update changes in javascript/node/selenium-webdriver/CHANGES.md
 1. Commit/push
 1. Make sure you are authenticated to `npmjs.com`. You can do that with `npm adduser`
-1. `bazel run //javascript/node/selenium-webdriver:selenium-webdriver.publish`
+1. `bazel run --stamp //javascript/node/selenium-webdriver:selenium-webdriver.publish`
 1. Head to the JavaScript examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/javascript/package.json#L10) through a pull request and verify that all examples still work.
 
 # Update API Docs
