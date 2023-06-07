@@ -115,7 +115,6 @@ through a pull request and verify that all examples still work. Do the same for 
   1. In dotnet/selenium-dotnet-version.bzl
      * Verify the SE_VERSION matches major/minor/patch 
      * Verify ASSEMBLY_VERSION matches major Selenium version with minor, patch and build set to zero
-     * Verify ASSEMBLY_INFORMATIONAL_VERSION matches major Selenium version
   1. Build assets:
      * `bazel build --stamp //dotnet/src/webdriver:package`
      * `bazel build --stamp //dotnet/src/support:package`
