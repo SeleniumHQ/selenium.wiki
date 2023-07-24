@@ -18,3 +18,5 @@ Update Build file — https://github.com/SeleniumHQ/selenium/blob/trunk/javascri
 ### .NET
 https://github.com/SeleniumHQ/selenium/blob/trunk/dotnet/src/webdriver/cdp/README.md 
 
+### Update pinned browsers
+Might as well take this opportunity to update them: `bazel run scripts:pinned_browsers`
