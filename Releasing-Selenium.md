@@ -118,10 +118,11 @@ through a pull request and verify that all examples still work. Do the same for 
      * Verify the SE_VERSION matches major/minor/patch 
      * Verify ASSEMBLY_VERSION matches major Selenium version with minor, patch and build set to zero
   1. Build assets:
-     * `bazel build --stamp //dotnet/src/webdriver:package`
-     * `bazel build --stamp //dotnet/src/support:package`
-     * `bazel build --stamp //dotnet/src/webdriver:package-strongnamed`
-     * `bazel build --stamp //dotnet/src/support:package-strongnamed`
+     * `bazel build //dotnet:all`
+     * `bazel build --stamp //dotnet/src/webdriver:webdriver-pack`
+     * `bazel build --stamp //dotnet/src/webdriver:webdriver-strongnamed-pack`
+     * `bazel build --stamp //dotnet/src/support:support-pack`
+     * `bazel build --stamp //dotnet/src/support:support-strongnamed-pack`
   1. Locate assets: 
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.nupkg
      * bazel-bin/dotnet/src/webdriver/Selenium.WebDriver.x.y.z.snupkg
