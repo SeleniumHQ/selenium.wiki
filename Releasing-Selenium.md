@@ -69,9 +69,10 @@ For each component's detailed changelog, please check:
 
 1. You can build Selenium (e.g. `bazel build grid`)
 1. Make sure you have an account and permissions to the OSS Sonatype repo. If you do not have an user yet, please go through the [initial setup](https://central.sonatype.org/publish/publish-guide/#initial-setup). When creating the Jira ticket to request push access, follow this [ticket example](https://issues.sonatype.org/browse/OSSRH-61743).
-1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
 1. Make sure you have permission to push to the OSS Sonatype repo. You will need these credentials when pushing the maven release.
-1. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` section:
+1. Make sure GnuPG is installed. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
+1. Use `mvn -emp` to encrypt your passphrase
+1. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` and `<settingsSecurity>` sections:
 ```
     <server>
         <id>sonatype-nexus-snapshots</id>
@@ -83,6 +84,10 @@ For each component's detailed changelog, please check:
         <username>_your-username-for-oss.sonatype.org_</username>
         <password>_your-password_</password>
     </server>
+    <settingsSecurity>
+        <master>{your_encrypted_passphrase}</master>
+    </settingsSecurity>
+
 ```
 
 ## Release steps 
