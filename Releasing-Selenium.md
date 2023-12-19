@@ -182,6 +182,9 @@ Make sure you have installed `twine` and it is available on your PATH (`pip inst
 1. update changes in javascript/node/selenium-webdriver/CHANGES.md
 1. Commit/push
 1. Make sure you are authenticated to `npmjs.com`. You can do that with `npm adduser`
+1. Obtain an access token from npmjs
+1. Create or edit the .npmrc file in your project directory or home directory (~/.npmrc).
+1. Add a line with your token: //registry.npmjs.org/:_authToken=<YOUR_TOKEN_HERE>.
 1. `bazel run --stamp //javascript/node/selenium-webdriver:selenium-webdriver.publish`
 1. Head to the JavaScript examples in our documentation, update the [version](https://github.com/SeleniumHQ/seleniumhq.github.io/blob/trunk/examples/javascript/package.json#L10) through a pull request and verify that all examples still work.
 
