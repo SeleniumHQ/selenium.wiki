@@ -147,6 +147,7 @@ through a pull request and verify that all examples still work. Do the same for 
 
 # Ruby
 **To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org).**
+1. Generate an API key from rubygems and store it in `GEM_HOST_API_KEY` environment variable
 1. Bump the version number in https://github.com/SeleniumHQ/selenium/blob/trunk/rb/lib/selenium/webdriver/version.rb
 1. Update https://github.com/SeleniumHQ/selenium/blob/trunk/rb/CHANGES with a summary of changes since the last release.
 1. Run: `bazel run --stamp //rb:selenium-webdriver-release`
