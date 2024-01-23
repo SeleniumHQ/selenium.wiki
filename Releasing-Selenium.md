@@ -104,7 +104,7 @@ If no value is given, it will bump each version to the next minor release versio
 
 This can be run for each language as a patch release as well:
 ```shell
-./go rb:version["4.16.1"]
+./go "rb:version[4.16.1]"
 ```
 
 Updating version automatically adds commit messages to applicable change log, which need to be manually edited.
