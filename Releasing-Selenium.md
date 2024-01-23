@@ -73,12 +73,22 @@ To release a new version you need to be registered as a Owner/Maintainer on [npm
 1. Add a line with your token: //registry.npmjs.org/:_authToken=<YOUR_TOKEN_HERE>.
 </details>
 
-# Pre-Release updates
+# Release Preparation
 Many things in Selenium need to be updated periodically and a minor release is a good time to do that. Besides, the timing of 
 the release is likely to coincide with browser version updates.
 
+## Selenium Manager
+Because Selenium Manager is not built by Bazel, it requires an extra step. Call this:
 ```shell
-./go all:update
+./go rust:version
+```
+Then fix up the changelog files and commit to trunk. This will kick off a GitHubActions build that will result in a new artifact with the correct version getting added to [Selenium Manager Artifacts](https://github.com/SeleniumHQ/selenium_manager_artifacts/releases)
+Make sure the new artifact is added before proceeding.
+
+## Everything else
+
+```shell
+./go all:prepare
 ```
 
 This one command updates:
@@ -91,7 +101,7 @@ This one command updates:
 
 *For updating CDP & pinning browsers with Early stable release, pass in "Beta"*
 ```shell
-./go all:update["Beta"]
+./go all:prepare["Beta"]
 ```
 
 **Review / Commit / Push / PR / Passing CI / Merge**
