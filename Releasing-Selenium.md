@@ -74,52 +74,33 @@ To release a new version you need to be registered as a Owner/Maintainer on [npm
 </details>
 
 # Release Preparation
-Many things in Selenium need to be updated periodically and a minor release is a good time to do that. Besides, the timing of 
-the release is likely to coincide with browser version updates.
 
-## Selenium Manager
-Because Selenium Manager is not built by Bazel, it requires an extra step. Call this:
-```shell
-./go rust:version
-```
-Then fix up the changelog files and commit to trunk. This will kick off a GitHubActions build that will result in a new artifact with the correct version getting added to [Selenium Manager Artifacts](https://github.com/SeleniumHQ/selenium_manager_artifacts/releases)
-Make sure the new artifact is added before proceeding.
+## Run Workflow
 
-## Everything else
+There is a [GitHub Actions Workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/pre-release.yml) that can be manually executed to make all appropriate updates to files in preparation for a release. 
 
-```shell
-./go all:prepare
-```
+This workflow:
+* Updates Rust version
+* Builds and publishes Selenium Manager
+* Updates CDP version
+* Pins latest Selenium Manager location
+* Updates Java Maven dependencies
+* Updates Authors File
+* Updates versions for all bindings
+* Adds commit messages to changelogs
+* Creates PR
+* Starts Tests
 
-This one command updates:
-* CDP version
-* Pinned browser and driver locations
-* Pinned Selenium Manager locations
-* Java Maven dependencies
-* Authors File
-* Copyright notices
+## Update Change logs
 
-*For updating CDP & pinning browsers with Early stable release, pass in "Beta"*
-```shell
-./go all:prepare["Beta"]
-```
+The GitHub workflow adds the commits to the change logs, but these need to be manually updated for format and clarity
 
-**Review / Commit / Push / PR / Passing CI / Merge**
+1. Pull the PR `gh pr checkout <PR_NUMBER>`
+2. Manually edit the change log files
+3. Push the changes `git push`
 
-# Version updates
-```shell
-./go all:version
-```
-If no value is given, it will bump each version to the next minor release version as applicable (including removing the nightly/snapshot tag if necessary).
-
-This can be run for each language as a patch release as well:
-```shell
-./go "rb:version[4.16.1]"
-```
-
-Updating version automatically adds commit messages to applicable change log, which need to be manually edited.
-
-**Review / Commit / Push**
+### Merge PR
+When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that we run the build process on.
 
 # Build and Publish
 
