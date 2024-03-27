@@ -179,15 +179,17 @@ Whether major or minor release, Java has a few extra steps:
 
 ## Examples updates
 
-* Update verions — `./scripts/update-versions.sh ${SE_VERSION}`
+* Update versions (either)
+  * Review [Renovate's](https://github.com/SeleniumHQ/seleniumhq.github.io/issues/1617) PRs (preferred).
+  * Do it immediately: `./scripts/update-versions.sh ${SE_VERSION}`
 * Add new examples — is there anything new in this version that needs example code?
 * **Review / Commit / Push**
 * Make sure everything is passing — https://github.com/SeleniumHQ/seleniumhq.github.io/actions
 
 ## Website updates
-* Update versions and start blog — `./scripts/release-updates.sh ${SE_VERSION}`
+* Update versions and start a blog — `./scripts/release-updates.sh ${SE_VERSION}`
 * Update the newly created blog post as necessary
-* Copy the github user information in console to correct places in blog post
+* Copy the GitHub user information in the console to the correct places in a blog post
 * Make sure dates are properly updated in `selenium-clients-and-webdriver-bindings.html`
 * **Review / Commit / Push**
 
