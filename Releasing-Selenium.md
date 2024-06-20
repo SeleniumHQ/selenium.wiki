@@ -102,6 +102,8 @@ The GitHub workflow adds the commits to the change logs, but these need to be ma
 ### Merge PR
 When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that we run the build process on.
 
+Merging the PR will now kick off an additional workflow that will do the tagging and generate a draft Selenium Release with all assets and changes populated.
+
 # Build and Publish
 
 ## Minor Release 
@@ -109,12 +111,13 @@ When all tests have passed and the change logs have been updated, merge the PR. 
 ./go all:release
 ```
 This command:
-* creates release tag and pushes it
 * builds everything
-* publishes everything
+* publishes everything (with prompts for permissions)
 * creates release notes for GitHub release
 * updates API docs (with prompts)
-* updates nightly versions (with prompts)
+* updates nightly versions (with prompt for pushing commit)
+
+When everything is complete review and publish the draft release - https://github.com/SeleniumHQ/selenium/releases
 
 ## Patch Release
 For the given language:
@@ -142,8 +145,6 @@ Whether major or minor release, Java has a few extra steps:
   4. Close staging repository with message
   5. Wait for checks and click "release" button; if the "Release" button is not enabled, this means that the checks for the repo are still running, you can click on the activity tab to see what activities are pending. This normally takes a few minutes. 
 
-![image](https://user-images.githubusercontent.com/5992658/171149416-2b66b1bb-58a2-4626-92ad-d4e516d46a5f.png).
-
 ## IE Driver Server
 
 <details>
@@ -163,17 +164,6 @@ Whether major or minor release, Java has a few extra steps:
 1. In build/cpp/x64/Release/IEDriverServer.exe compress file as `IEDriverServer_x64_x.y.z.zip` & upload it to Github Release
 1. In build/cpp/Win32/Release/IEDriverServer.exe compress file as `IEDriverServer_Win32_x.y.z.zip` & upload it to Github Release
 </details>
-
-# Create a GitHub release
-
-**Skip this section if you are doing a patch release**
-
-* Create a new release https://github.com/SeleniumHQ/selenium/releases/new
-* Use the recently created tag
-* Set the title to be whatever the release is.
-* Add artifacts from `/build/dist` to GitHub Release and publish
-* Copy contents from the markdown file in `build/dist` to the release description
-* Now publish the release.
 
 # Selenium Documentation Repo
 
