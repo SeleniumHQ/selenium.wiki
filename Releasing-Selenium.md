@@ -120,14 +120,12 @@ Make sure to Merge the automatically generated API documentation Pull Request
 
 ## Patch Release
 For the given language:
-* Update the changelog
 * Update the version: `./go <language>:version`
+* Update the changelog: `./go <language>:changelog`
+* Fix up the auto-generated changelog to make readable
 * Commit / Push
 * Tag / Push using the full name (e.g., `selenium-4.14.1-java`)
-* Build and publish:
-```sh
-./go <language>:release
-```
+* Build and publish: `./go <language>:release`
 * Update the documentation using [Update Documentation Workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/update-documentation.yml). Be sure to specify the exact tag name
 * Reset the version back to a nightly version:
 ```sh
