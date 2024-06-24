@@ -120,16 +120,16 @@ Make sure to Merge the automatically generated API documentation Pull Request
 
 ## Patch Release
 For the given language:
+* Update the changelog
+* Update the version: `./go <language>:version`
+* Commit / Push
+* Tag / Push using the full name (e.g., `selenium-4.14.1-java`)
+* Build and publish:
 ```sh
 ./go <language>:release
 ```
-This command only does the building and publishing, so need to also:
-```sh
-git tag selenium-${SE_VERSION}
-git push origin selenium-${SE_VERSION}
-./go <language>:docs
-```
-and if the release is of a language with nightly versions, just run the versions command again, it will set to nightly by default:
+* Update the documentation using [Update Documentation Workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/update-documentation.yml). Be sure to specify the exact tag name
+* Reset the version back to a nightly version:
 ```sh
 ./go <language>:version
 git commit -am "updating versions to nightly"
