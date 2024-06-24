@@ -102,7 +102,7 @@ The GitHub workflow adds the commits to the change logs, but these need to be ma
 ### Merge PR
 When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that we run the build process on.
 
-Merging the PR will now kick off an additional workflow that will do the tagging and generate a draft Selenium Release with all assets and changes populated.
+Merging the PR will now kick off an [additional workflow](https://github.com/titusfortner/selenium/actions/workflows/stage-release.yml) that will do the tagging, generate a draft Selenium Release with all assets and changes populated, and create a PR with updated API Docs.
 
 # Build and Publish
 
@@ -112,12 +112,11 @@ Merging the PR will now kick off an additional workflow that will do the tagging
 ```
 This command:
 * builds everything
-* publishes everything (with prompts for permissions)
-* creates release notes for GitHub release
-* updates API docs (with prompts)
-* updates nightly versions (with prompt for pushing commit)
+* publishes everything (with prompts for permissions as applicable)
+* updates nightly versions (with prompt for pushing final commit)
 
 When everything is complete review and publish the draft release - https://github.com/SeleniumHQ/selenium/releases
+Make sure to Merge the automatically generated API documentation Pull Request
 
 ## Patch Release
 For the given language:
