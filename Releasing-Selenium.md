@@ -100,7 +100,7 @@ The GitHub workflow adds the commits to the change logs, but these need to be ma
 3. Push the changes `git push`
 
 ### Merge PR
-When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that we run the build process on.
+When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that gets tagged and released.
 
 Merging the PR will now kick off an [additional workflow](https://github.com/titusfortner/selenium/actions/workflows/stage-release.yml) that will do the tagging, generate a draft Selenium Release with all assets and changes populated, and create a PR with updated API Docs.
 
