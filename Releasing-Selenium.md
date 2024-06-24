@@ -115,8 +115,9 @@ This command:
 * publishes everything (with prompts for permissions as applicable)
 * updates nightly versions (with prompt for pushing final commit)
 
-When everything is complete review and publish the draft release - https://github.com/SeleniumHQ/selenium/releases
-Make sure to Merge the automatically generated API documentation Pull Request
+When everything is complete:
+* review and publish the draft release - https://github.com/SeleniumHQ/selenium/releases
+* merge the automatically generated API documentation Pull Request
 
 ## Patch Release
 For the given language:
