@@ -121,8 +121,7 @@ Make sure to Merge the automatically generated API documentation Pull Request
 ## Patch Release
 For the given language:
 * Update the version: `./go <language>:version`
-* Update the changelog: `./go <language>:changelog`
-* Fix up the auto-generated changelog to make readable
+* That auto-generates a changelog update which needs to be edited for conciseness and readability
 * Commit / Push
 * Tag / Push using the full name (e.g., `selenium-4.14.1-java`)
 * Build and publish: `./go <language>:release`
@@ -130,7 +129,7 @@ For the given language:
 * Reset the version back to a nightly version:
 ```sh
 ./go <language>:version
-git commit -am "updating versions to nightly"
+git commit -am "updating version to nightly"
 git push
 ```
 
