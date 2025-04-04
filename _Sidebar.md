@@ -5,9 +5,11 @@ This wiki is not where you want to be!
 ## For Developers and Contributors
 
 [Getting Involved](Getting-Involved) \
+[Triaging Issues](How-to-Triage-Issues) \
 [Build Instructions](Build-Instructions) \
 [Releasing Selenium](Releasing-Selenium) \
 [Updating Chromium DevTools](Updating-Chromium-DevTools)
+
 
 ## Binding Specific Information
 [Ruby Development](https://github.com/SeleniumHQ/selenium/wiki/Ruby-Development) \
