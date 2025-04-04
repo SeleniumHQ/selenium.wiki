@@ -8,7 +8,6 @@ This wiki is not where you want to be!
 [Triaging Issues](How-to-Triage-Issues) \
 [Build Instructions](Build-Instructions) \
 [Releasing Selenium](Releasing-Selenium) \
-[Updating Chromium DevTools](Updating-Chromium-DevTools)
 
 
 ## Binding Specific Information
