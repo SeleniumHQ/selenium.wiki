@@ -7,7 +7,7 @@ This wiki is not where you want to be!
 [Getting Involved](Getting-Involved) \
 [Triaging Issues](How-to-Triage-Issues) \
 [Build Instructions](Build-Instructions) \
-[Releasing Selenium](Releasing-Selenium) \
+[Releasing Selenium](Releasing-Selenium)
 
 
 ## Binding Specific Information
