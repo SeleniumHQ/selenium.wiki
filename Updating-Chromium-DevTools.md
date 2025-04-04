@@ -1,3 +1,8 @@
+This can all be done with the `:update_cdp` rake task now
+
+But keeping for future reference...
+
+
 Index of instructions for updating a Chromium DevTools version
 
 ### Common
