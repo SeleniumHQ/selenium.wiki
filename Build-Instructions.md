@@ -1,3 +1,9 @@
+# Archived
+
+All of this information should now be in our [README](https://github.com/SeleniumHQ/selenium/blob/trunk/README.md)
+
+Keeping page for future reference.
+
 # Build Instructions
 
 ## Prerequisites
