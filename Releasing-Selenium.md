@@ -17,7 +17,7 @@ guaranteed to have everything run.
 ## Java
 1. Get a Sonatype account. Go through the [initial setup](https://central.sonatype.org/publish/publish-guide/#initial-setup) if you do not have a user
 2. Request push access via this [ticket example](https://issues.sonatype.org/browse/OSSRH-61743).
-3. Install GnuPG. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
+3. Install GnuPG. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute the GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
 4. Use `mvn -emp` to encrypt your passphrase
 5. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` and `<settingsSecurity>` sections:
 ```
@@ -135,12 +135,34 @@ git push
 ```
 
 ## Java
-Whether major or minor release, Java has a few extra steps:
-  1. Go to http://oss.sonatype.org, log in
-  2. Navigate to https://oss.sonatype.org/#stagingRepositories
-  3. Look in content and make sure all jars and signed files are there
-  4. Close staging repository with message
-  5. Wait for checks and click "release" button; if the "Release" button is not enabled, this means that the checks for the repo are still running, you can click on the activity tab to see what activities are pending. This normally takes a few minutes. 
+Whether major or minor release, Java has a few extra steps.
+
+After the [sunsetting of OSSRH for maven central publishing](https://central.sonatype.org/news/20250326_ossrh_sunset/), and in the interim, we have decided to utilise the existing OSSRH API that is also available on the new Central Portal:
+
+https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
+
+After executing `./go java:release`, an additional manual step is required to upload the repository from the staging area after publishing, into the new Central Portal to make it available for release.
+
+This requires an authenticated POST request to be sent to the following URL, with your token as authentication:
+https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/org.seleniumhq
+
+One option is to perform the following:
+Create a base64 encoded string of your : seperated token e.g. "<mavenCentralTokenUser>:<mavenCentralTokenPassword>"
+```shell
+echo user:password | base64 -
+```
+Save the value from that to use as the Authorization Header Bearer in the POST request:
+
+```shell
+curl -iv -X POST https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/org.seleniumhq -H "Authorization: Bearer <base64 token>"
+```
+
+After that, follow these steps:
+  1. Go to https://central.sonatype.com/, log in
+  2. Navigate to https://central.sonatype.com/publishing
+  3. Look at the content and make sure all jars and signed files are there
+  4. Click on "publish"
+  5. Wait until the status is "published", which can take several minutes.  
 
 ## IE Driver Server
 
