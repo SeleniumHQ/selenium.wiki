@@ -1,5 +1,5 @@
 # Release criteria
-While Selenium code is tied to Chrome versions, the goal is to release a minor version of Selenium between Early Stable and Stable release dates as specified in [Chromium Release Schedule](https://chromiumdash.appspot.com/schedule)
+While Selenium code is tied to Chrome versions, the goal is to release a minor version of Selenium between [Early Stable](https://chromereleases.googleblog.com/search/label/Early%20Stable%20Updates) and [Stable](https://chromereleases.googleblog.com/search/label/Stable%20updates) release dates as specified in [Chromium Release Schedule](https://chromiumdash.appspot.com/schedule). Make sure the release you are targeting has been announced on the [Release Blog](https://chromereleases.googleblog.com/search/label/Desktop%20Update)
 
 * Communicate in Selenium Chat a reminder of upcoming releases
 * Blockers should be tracked the applicable [Release Milestone](https://github.com/SeleniumHQ/selenium/milestones)
