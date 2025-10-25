@@ -15,8 +15,10 @@ guaranteed to have everything run.
 <summary>Click to see Java prerequisites</summary>
 
 ## Java
-1. Get a Sonatype account. Go through the [initial setup](https://central.sonatype.org/publish/publish-guide/#initial-setup) if you do not have a user
-2. Request push access via this [ticket example](https://issues.sonatype.org/browse/OSSRH-61743).
+After the [sunsetting of OSSRH for maven central publishing](https://central.sonatype.org/news/20250326_ossrh_sunset/), we are using the existing OSSRH API that is also available on the new Central Portal: https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
+
+1. Get a Sonatype Central account. Go through the [initial setup](https://central.sonatype.com/) if you do not have a user
+2. Generate a User Token to get a username and password
 3. Install GnuPG. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute the GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
 4. Use `mvn -emp` to encrypt your passphrase
 5. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` and `<settingsSecurity>` sections:
@@ -102,7 +104,7 @@ The GitHub workflow adds the commits to the change logs, but these need to be ma
 ### Merge PR
 When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that gets tagged and released.
 
-Merging the PR will now kick off an [additional workflow](https://github.com/titusfortner/selenium/actions/workflows/stage-release.yml) that will do the tagging, generate a draft Selenium Release with all assets and changes populated, and create a PR with updated API Docs.
+Merging the PR will now kick off an [additional workflow](https://github.com/titusfortner/selenium/actions/workflows/stage-release.yml) that will do the tagging, generate a draft Selenium Release with all assets and changes populated, and create and auto-merge a PR with updated API Docs.
 
 # Build and Publish
 
@@ -110,14 +112,11 @@ Merging the PR will now kick off an [additional workflow](https://github.com/tit
 ```sh
 ./go all:release
 ```
-This command:
-* builds everything
-* publishes everything (with prompts for permissions as applicable)
-* updates nightly versions (with prompt for pushing final commit)
+This command builds & publishes everything (with prompts for permissions as applicable)
 
 When everything is complete:
 * review and publish the draft release - https://github.com/SeleniumHQ/selenium/releases
-* merge the automatically generated API documentation Pull Request
+* bump the versions to nightly with `./go all:version[nightly]`
 
 ## Patch Release
 For the given language:
@@ -137,27 +136,10 @@ git push
 ## Java
 Whether major or minor release, Java has a few extra steps.
 
-After the [sunsetting of OSSRH for maven central publishing](https://central.sonatype.org/news/20250326_ossrh_sunset/), and in the interim, we have decided to utilise the existing OSSRH API that is also available on the new Central Portal:
+Note: See the Prerequisites section because things changed in March 2025.
 
-https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
-
-After executing `./go java:release`, an additional manual step is required to upload the repository from the staging area after publishing, into the new Central Portal to make it available for release.
-
-This requires an authenticated POST request to be sent to the following URL, with your token as authentication:
-https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/org.seleniumhq
-
-One option is to perform the following:
-Create a base64 encoded string of your : seperated token e.g. "<mavenCentralTokenUser>:<mavenCentralTokenPassword>"
-```shell
-echo user:password | base64 -
 ```
-Save the value from that to use as the Authorization Header Bearer in the POST request:
-
-```shell
-curl -iv -X POST https://ossrh-staging-api.central.sonatype.com/manual/upload/defaultRepository/org.seleniumhq -H "Authorization: Bearer <base64 token>"
-```
-
-After that, follow these steps:
+Follow these steps:
   1. Go to https://central.sonatype.com/, log in
   2. Navigate to https://central.sonatype.com/publishing
   3. Look at the content and make sure all jars and signed files are there
