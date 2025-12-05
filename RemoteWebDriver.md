@@ -1,3 +1,5 @@
+## Please note: this content might be out of date. The official documentation about remote WebDriver can be found [here](https://www.selenium.dev/documentation/webdriver/drivers/remote_webdriver/). 
+
 # Remote WebDriver
 
 This is information about using the client implementation of the RemoteWebDriver. This is the code that is used within your tests. For information on how to set up the server-side, please take a look at the RemoteWebDriverServer page.
@@ -39,6 +41,7 @@ Capabilities actualCapabilities = ((RemoteWebDriver) driver).getCapabilities();
 driver.get("http://www.google.com");
 ```
 
+_This section is out of date. Please refer to screenshots [here](https://www.selenium.dev/documentation/webdriver/interactions/windows/#takescreenshot)_
 One nice feature of the remote webdriver is that exceptions often have an attached screen shot, encoded as a Base64 PNG. In order to get this screenshot, you need to write code similar to:
 
 ```
