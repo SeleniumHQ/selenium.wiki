@@ -1,192 +1,144 @@
-# Release criteria
-While Selenium code is tied to Chrome versions, the goal is to release a minor version of Selenium between [Early Stable](https://chromereleases.googleblog.com/search/label/Early%20Stable%20Updates) and [Stable](https://chromereleases.googleblog.com/search/label/Stable%20updates) release dates as specified in [Chromium Release Schedule](https://chromiumdash.appspot.com/schedule). Make sure the release you are targeting has been announced on the [Release Blog](https://chromereleases.googleblog.com/search/label/Desktop%20Update)
+# Release Criteria
 
-* Communicate in Selenium Chat a reminder of upcoming releases
-* Blockers should be tracked the applicable [Release Milestone](https://github.com/SeleniumHQ/selenium/milestones)
+While Selenium code is tied to Chrome versions, the goal is to release a minor version of Selenium between [Early Stable](https://chromereleases.googleblog.com/search/label/Early%20Stable%20Updates) and [Stable](https://chromereleases.googleblog.com/search/label/Stable%20updates) release dates as specified in [Chromium Release Schedule](https://chromiumdash.appspot.com/schedule). Make sure the release you are targeting has been announced on the [Release Blog](https://chromereleases.googleblog.com/search/label/Desktop%20Update).
+
+* Communicate in Selenium Chat a reminder of the upcoming release
+* Blockers should be tracked in the applicable [Release Milestone](https://github.com/SeleniumHQ/selenium/milestones)
 * Check [Pull Requests](https://github.com/SeleniumHQ/selenium/pulls) for anything that needs to be added to the milestone
-* Ensure CI is passing, both [RBE](https://github.com/SeleniumHQ/selenium/actions/workflows/ci-rbe.yml?query=branch%3Atrunk) and 
+* Ensure CI is passing, both [RBE](https://github.com/SeleniumHQ/selenium/actions/workflows/ci-rbe.yml?query=branch%3Atrunk) and
 [CI](https://github.com/SeleniumHQ/selenium/actions/workflows/ci.yml?query=branch%3Atrunk); note that the
 [Scheduled CI](https://github.com/SeleniumHQ/selenium/actions/workflows/ci.yml?query=branch%3Atrunk+event%3Aschedule) are the only ones
 guaranteed to have everything run.
 
-# Prerequisites
+# Automated Release
 
-<details>
-<summary>Click to see Java prerequisites</summary>
+## Pre-release Workflow
 
-## Java
-After the [sunsetting of OSSRH for maven central publishing](https://central.sonatype.org/news/20250326_ossrh_sunset/), we are using the existing OSSRH API that is also available on the new Central Portal: https://central.sonatype.org/publish/publish-portal-ossrh-staging-api/
+Run the [Release Preparation workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/pre-release.yml) with the target tag and Chrome channel.
 
-1. Get a Sonatype Central account. Go through the [initial setup](https://central.sonatype.com/) if you do not have a user
-2. Generate a User Token to get a username and password
-3. Install GnuPG. Detailed instructions can be seen [here](https://central.sonatype.org/publish/requirements/gpg/). Follow the section that mentions how to distribute the GnuPG public key. GitHub also has good [instructions](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key) to generate a key.
-4. Use `mvn -emp` to encrypt your passphrase
-5. Make sure your `~/.m2/settings.xml` contains the following lines in the `<servers>` and `<settingsSecurity>` sections:
-```
-    <server>
-        <id>sonatype-nexus-snapshots</id>
-        <username>_your-username-for-oss.sonatype.org_</username>
-        <password>_your-password_</password>
-    </server>
-    <server>
-        <id>sonatype-nexus-staging</id>
-        <username>_your-username-for-oss.sonatype.org_</username>
-        <password>_your-password_</password>
-        <settingsSecurity>
-            <master>{your_encrypted_passphrase}</master>
-        </settingsSecurity>
-    </server>
-```
-</details>
-
-<details>
-<summary>Click to see .NET prerequisites</summary>
-
-## .NET
-To release a new version you will need to be registered as an owner on [Nuget](https://www.nuget.org)
-Obtain an API Key and store it in NUGET_API_KEY environment variable
-</details>
-
-<details>
-<summary>Click to see Ruby prerequisites</summary>
-
-## Ruby
-To release a new gem you will need to be registered as a gem owner on [rubygems.org](https://rubygems.org)
-Generate an API key from rubygems and store it in `GEM_HOST_API_KEY` environment variable
-</details>
-
-<details>
-<summary>Click to see Python prerequisites</summary>
-
-## Python
-To release a new version you need to be registered as a Owner/Maintainer on pypi.python.org
-[Create a token on pypi](https://pypi.org/help/#apitoken) and put it in your .pypirc file.
-Make sure you have installed `twine` and it is available on your PATH (`pip install twine`)
-</details>
-
-<details>
-<summary>Click to see JavaScript prerequisites</summary>
-
-## JavaScript
-To release a new version you need to be registered as a Owner/Maintainer on [npmjs](https://npmjs.com/)
-1. Make sure you are authenticated to `npmjs.com`. You can do that with `npm adduser`
-1. Obtain an access token from npmjs
-1. Create or edit the .npmrc file in your project directory or home directory (~/.npmrc).
-1. Add a line with your token: //registry.npmjs.org/:_authToken=<YOUR_TOKEN_HERE>.
-</details>
-
-# Release Preparation
-
-## Run Workflow
-
-There is a [GitHub Actions Workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/pre-release.yml) that can be manually executed to make all appropriate updates to files in preparation for a release. 
+Use `selenium-X.Y.0` for a full release. Use `selenium-X.Y.Z-language` for a patch release.
 
 This workflow:
-* Updates Rust version
-* Builds and publishes Selenium Manager
-* Updates CDP version
-* Pins latest Selenium Manager location
-* Updates Java Maven dependencies
-* Updates Authors File
-* Updates versions for all bindings
-* Adds commit messages to changelogs
-* Creates PR
-* Starts Tests
+* Locks trunk for the duration of the release process
+* Updates versions, dependencies, lockfiles, and changelogs for the requested release
+* For full releases, updates CDP, pinned browsers, Selenium Manager, multitool binaries, Authors, and Rust changelogs
+* Creates Release Preparation PR with all changes
+* If this workflow fails, trunk will unlocak and a message sent to the selenium-tlc Slack channel
 
-## Update Change logs
+## Merge PR
 
-The GitHub workflow adds the commits to the change logs, but these need to be manually updated for format and clarity
+When all tests have passed, a member of the `selenium-tlc` team needs to use the GitHub UI option to bypass the release ruleset and merge the release preparation PR. GitHub will recognize the PR has been merged and automatically start the release workflow. The merge commit is the commit that gets tagged and released.
 
-1. Pull the PR `gh pr checkout <PR_NUMBER>`
-2. Manually edit the change log files
-3. Push the changes `git push`
+## Release Workflow
 
-### Merge PR
-When all tests have passed and the change logs have been updated, merge the PR. This will be the commit that gets tagged and released.
+Merging the release preparation PR starts the [Release Selenium workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/release.yml).
 
-Merging the PR will now kick off an [additional workflow](https://github.com/titusfortner/selenium/actions/workflows/stage-release.yml) that will do the tagging, generate a draft Selenium Release with all assets and changes populated, and create and auto-merge a PR with updated API Docs.
+This workflow:
+* Tags the release
+* Publishes packages for the released bindings
+* Publishes the GitHub Release and release assets when applicable
+* Updates API docs for the released bindings
+* Verifies published packages
+* Unlocks trunk if everything is successful
+* Bumps binding versions to nightly and publishes nightly packages
+* Updates the release mirror for full releases
+* If this workflow fails, trunk will **remain locked** and a message sent to the selenium-tlc Slack channel with failure details
 
-# Build and Publish
+## Recovering from Failures
 
-## Minor Release 
+The release workflow is not yet idempotent, so do not just rerun the whole workflow after a failure.Some steps can be accomplished via workflows, but some will need to be done locally. See the manual prerequisite steps below to ensure your system is set up for all commands.
+
+The atuomated workflow does not set the relese tag until the GitHub Release is actually published, so make sure you are on the merged PR commit. Start from the failed [Release Selenium workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/release.yml) run and identify which jobs completed successfully. The most likely failure is that one of the five binding releases did not publish. See what has been successfully published:
+
 ```sh
-./go all:release
-```
-This command builds & publishes everything (with prompts for permissions as applicable)
-
-When everything is complete:
-* review and publish the draft release - https://github.com/SeleniumHQ/selenium/releases
-* bump the versions to nightly with `./go all:version[nightly]`
-
-## Patch Release
-For the given language:
-* Update the version: `./go <language>:version[4.14.1]`
-* That auto-generates a changelog update which needs to be edited for conciseness and readability
-* Commit / Push
-* Tag / Push using the full name (e.g., `selenium-4.14.1-java`)
-* Build and publish: `./go <language>:release`
-* Update the documentation using [Update Documentation Workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/update-documentation.yml). Be sure to specify the exact tag name
-* Reset the version back to a nightly version:
-```sh
-./go <language>:version
-git commit -am "updating version to nightly"
-git push
+./go all:verify
+# or, for a patch release:
+./go <language>:verify
 ```
 
-## Java
-Whether major or minor release, Java has a few extra steps.
+Address any errors and rerun the unsuccessful release locally with `./go <language>:release`
 
-Note: See the Prerequisites section because things changed in March 2025.
+When publish step fails the following must still be done:
+1. Publish unsuccessful bindings locally using: `./go <language>:release`
+2. Generate Java and .NET pacakages with: `./go java:package && ./go dotent:package`
+3. Copy the files in `selenium/build/dist/` to the Draft GitHub Release
+4. Verify and Publish the GitHub Release
+5. Double check `./go all:verify`
+6. Run the [Update Documentation workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/update-documentation.yml) - select "all" for full releases
+7. Run the [Unlock Trunk workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/unlock-trunk.yml) before additional commits can be made to trunk.
+8. Bump binding versions to nightly, and run updates to synchronize lockfiles and commit:
+   ```sh
+   ./go all:version nightly && ./go rust:version nightly
+   ./go all:update && ./go rust:update
+   git commit -am "[build] Reset versions to nightly after <tag> release"
+   git push
+   ```
+9. Run  [nightly-release workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/nightly.yml) so the nightly code isn't behind the released code
+10. Run the [mirror-selenium-releases workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/mirror-selenium-releases.yml).
 
-```
-Follow these steps:
-  1. Go to https://central.sonatype.com/, log in
-  2. Navigate to https://central.sonatype.com/publishing
-  3. Look at the content and make sure all jars and signed files are there
-  4. Click on "publish"
-  5. Wait until the status is "published", which can take several minutes.  
+# Manual Release
 
-## IE Driver Server
+Prefer the automated release, but if you need to release all or part of Selenium locally, make sure you are on the commit from the merged release preparation PR before running any release commands.
 
-<details>
-<summary>Click to see IE Driver release steps</summary>
+## Prerequisites
 
-1. Update Atoms (optional)
-   * `bazel build //javascript/ie-driver:header`
-   * copy `bazel-bin/javascript/ie-driver/atoms.h` to `cpp/iedriver/Generated` directory
-1. Open cpp/IEDriverServer.sln in Visual Studio 2022
-2. In Solution Explorer tab, right click IEDriver/Resource Files/IEDriver.rc & view code
-3. Update version number in 4 places: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion`
-4. In Solution Explorer tab, right click IEDriverServer/Resource Files/IEDriverServer.rc & view code
-3. Update version number in 4 places: `FILEVERSION`, `PRODUCTVERSION`, `FileVersion`, `ProductVersion`
-1. Solution Configurations Dropdown in toolbar at top, select `Release`, 
-1. In Solution Platform Dropdown, select `x64` & in Build menu, select `Build Solution`
-1. In Solution Platform Dropdown, select `x86` & in Build menu, select `Build Solution`
-1. In build/cpp/x64/Release/IEDriverServer.exe compress file as `IEDriverServer_x64_x.y.z.zip` & upload it to Github Release
-1. In build/cpp/Win32/Release/IEDriverServer.exe compress file as `IEDriverServer_Win32_x.y.z.zip` & upload it to Github Release
-</details>
+### Java
 
-# Selenium Documentation Repo
+1. [Setup a Sonatype Central account](https://central.sonatype.com/)
+2. Generate a User Token; store username and password in `MAVEN_USER` and `MAVEN_PASSWORD`, or configure `~/.m2/settings.xml` with a `central` server.
+3. Install GnuPG, generate a key and distribute it. See [Maven's GPG Instructions](https://central.sonatype.org/publish/requirements/gpg/).
 
-## Examples updates
+### .NET
 
-* Update versions (either)
-  * Review [Renovate's](https://github.com/SeleniumHQ/seleniumhq.github.io/issues/1617) PRs (preferred).
-  * Do it immediately: `./scripts/update-versions.sh ${SE_VERSION}`
-* Add new examples — is there anything new in this version that needs example code?
-* **Review / Commit / Push**
-* Make sure everything is passing — https://github.com/SeleniumHQ/seleniumhq.github.io/actions
+Be registered as an owner on [NuGet](https://www.nuget.org), then set `NUGET_API_KEY`.
 
-## Website updates
-* Update versions and start a blog — `./scripts/release-updates.sh ${SE_VERSION}`
-* Update the newly created blog post as necessary
-* Copy the GitHub user information in the console to the correct places in a blog post
-* Make sure dates are properly updated in `selenium-clients-and-webdriver-bindings.html`
-* **Review / Commit / Push**
+### Ruby
 
-# Social Media
-* Twitter
-* LinkedIn
-* Mastodon
-* BlueSky
-* Threads
+Be registered as a gem owner on [RubyGems](https://rubygems.org), then set `GEM_HOST_API_KEY` or configure `~/.gem/credentials`.
+
+### Python
+
+Be registered as an Owner/Maintainer on [PyPI](https://pypi.org), then set `TWINE_PASSWORD` or configure `.pypirc`.
+
+### JavaScript
+
+Be registered as an Owner/Maintainer on [npmjs](https://npmjs.com), then configure `~/.npmrc` with an npm auth token.
+
+## Release Preparation
+Either run the [Release Preparation workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/pre-release.yml) with the target tag and Chrome channel. Or run `./go release_updates <tag> <channel>`. This works for both full (minor version bump) and language specific (patch version bump) releases. Commit this code and this will be the commit that gets tagged and released.
+
+## Release
+
+### Publish
+The previous step has set the versions based on the tag provided, so all that is needed is to run the applicable release command:
+* Release all bindings: `./go all:release`
+* Release single binding: `./go <language>:release`
+
+The Java release task uploads to the Central Portal OSSRH-compatible API and requests automatic publishing. Check https://central.sonatype.com/publishing/deployments for status if the release task times out or returns an error.
+
+Verify everything is correct with `./go all:verify` or `./go <language>:verify`
+
+### GitHub Release
+We only publish [GitHub Releases](https://github.com/SeleniumHQ/selenium/releases) for minor versions, but if Java or .NET have package releases see step 3
+1. In GitHub UI set title, tag, target commit, generate release notes with previous minor tag
+2. Paste the contents of `seleniium/scripts/github-actions/release_header.md` at the top of the notes (above the generated list).
+3. Copy the java and .NET binaries that were generated in the publish step from: `/selenium/build/dist/`
+4. Publish
+
+### Nightly
+1. Bump the versions to nightly with `./go all:version nightly` or `./go <language> version nightly`
+2. Run `./go all:update` or `./go <language>:update` to fix lockfiles
+3. Run `./go rust:version nightly && ./go rust:update` if it is a minor version
+3. Commit and push the nightly version and dependency updates
+4. Run  [nightly-release workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/nightly.yml) so the nightly code isn't behind the released code
+5. Run the [mirror-selenium-releases workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/mirror-selenium-releases.yml).
+
+### API Documentation
+1. Run `./go all:docs` or `./go <language>:docs` which generates documentation and puts them in `build/docs/api/`
+2. Checkout gh-pages branch
+3. Copy files from to `docs/api`
+
+# Post-Release
+
+* Update versions and dates in Documentation repo for examples and in `selenium-clients-and-webdriver-bindings.html`
+* Announce in blog post and/or social media as necessary
