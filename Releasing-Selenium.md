@@ -23,7 +23,7 @@ This workflow:
 * Updates versions, dependencies, lockfiles, and changelogs for the requested release
 * For full releases, updates CDP, pinned browsers, Selenium Manager, multitool binaries, Authors, and Rust changelogs
 * Creates Release Preparation PR with all changes
-* If this workflow fails, trunk will unlocak and a message sent to the selenium-tlc Slack channel
+* If this workflow fails, trunk will unlock and a message sent to the selenium-tlc Slack channel
 
 ## Merge PR
 
@@ -46,9 +46,9 @@ This workflow:
 
 ## Recovering from Failures
 
-The release workflow is not yet idempotent, so do not just rerun the whole workflow after a failure.Some steps can be accomplished via workflows, but some will need to be done locally. See the manual prerequisite steps below to ensure your system is set up for all commands.
+The release workflow is not yet idempotent, so do not just rerun the whole workflow after a failure. Some steps can be accomplished via workflows, but some will need to be done locally. See the manual prerequisite steps below to ensure your system is set up for all commands.
 
-The atuomated workflow does not set the relese tag until the GitHub Release is actually published, so make sure you are on the merged PR commit. Start from the failed [Release Selenium workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/release.yml) run and identify which jobs completed successfully. The most likely failure is that one of the five binding releases did not publish. See what has been successfully published:
+For the full release, the automated workflow does not set the release tag until the GitHub Release is actually published, so make sure you are on the merged PR commit. Start from the failed [Release Selenium workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/release.yml) run and identify which jobs completed successfully. The most likely failure is that one of the five binding releases did not publish. See what has been successfully published:
 
 ```sh
 ./go all:verify
@@ -60,7 +60,7 @@ Address any errors and rerun the unsuccessful release locally with `./go <langua
 
 When publish step fails the following must still be done:
 1. Publish unsuccessful bindings locally using: `./go <language>:release`
-2. Generate Java and .NET pacakages with: `./go java:package && ./go dotent:package`
+2. Generate Java and .NET packages with: `./go java:package && ./go dotnet:package`
 3. Copy the files in `selenium/build/dist/` to the Draft GitHub Release
 4. Verify and Publish the GitHub Release
 5. Double check `./go all:verify`
@@ -105,28 +105,36 @@ Be registered as an Owner/Maintainer on [PyPI](https://pypi.org), then set `TWIN
 Be registered as an Owner/Maintainer on [npmjs](https://npmjs.com), then configure `~/.npmrc` with an npm auth token.
 
 ## Release Preparation
-Either run the [Release Preparation workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/pre-release.yml) with the target tag and Chrome channel. Or run `./go release_updates <tag> <channel>`. This works for both full (minor version bump) and language specific (patch version bump) releases. Commit this code and this will be the commit that gets tagged and released.
+The local equivalent to running the [Release Preparation workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/pre-release.yml) is to run:
+ ```
+ ./go release_updates <tag> <channel>
+ ```
+For the tag, use `selenium-X.Y.0` for a full release and `selenium-X.Y.Z-language` for a patch release.
+the release_updates task does not actually do the tagging, so also run:
+```
+git tag <tag>
+git push origin <tab>
+```
 
 ## Release
 
 ### Publish
-The previous step has set the versions based on the tag provided, so all that is needed is to run the applicable release command:
-* Release all bindings: `./go all:release`
-* Release single binding: `./go <language>:release`
+The previous step has set the versions and the tag so all that is needed to publish is `./go all:release`
+or: `./go <language>:release`.
 
 The Java release task uploads to the Central Portal OSSRH-compatible API and requests automatic publishing. Check https://central.sonatype.com/publishing/deployments for status if the release task times out or returns an error.
 
 Verify everything is correct with `./go all:verify` or `./go <language>:verify`
 
 ### GitHub Release
-We only publish [GitHub Releases](https://github.com/SeleniumHQ/selenium/releases) for minor versions, but if Java or .NET have package releases see step 3
+We only publish new [GitHub Releases](https://github.com/SeleniumHQ/selenium/releases) for minor version bumps, but if Java or .NET have patch version releases, add the binaries using step 3 below.
 1. In GitHub UI set title, tag, target commit, generate release notes with previous minor tag
-2. Paste the contents of `seleniium/scripts/github-actions/release_header.md` at the top of the notes (above the generated list).
-3. Copy the java and .NET binaries that were generated in the publish step from: `/selenium/build/dist/`
+2. Paste the contents of `selenium/scripts/github-actions/release_header.md` at the top of the notes (above the generated list).
+3. Copy the java and .NET binaries that were generated in the publish step from: `/selenium/build/dist/` into the assets section.
 4. Publish
 
 ### Nightly
-1. Bump the versions to nightly with `./go all:version nightly` or `./go <language> version nightly`
+1. Bump the versions to nightly with `./go all:version nightly` or `./go <language>:version nightly`
 2. Run `./go all:update` or `./go <language>:update` to fix lockfiles
 3. Run `./go rust:version nightly && ./go rust:update` if it is a minor version
 3. Commit and push the nightly version and dependency updates
@@ -136,7 +144,7 @@ We only publish [GitHub Releases](https://github.com/SeleniumHQ/selenium/release
 ### API Documentation
 1. Run `./go all:docs` or `./go <language>:docs` which generates documentation and puts them in `build/docs/api/`
 2. Checkout gh-pages branch
-3. Copy files from to `docs/api`
+3. Copy files from `build/docs/api/` to `docs/api`
 
 # Post-Release
 
