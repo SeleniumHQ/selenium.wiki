@@ -5,6 +5,7 @@ While Selenium code is tied to Chrome versions, the goal is to release a minor v
 * Communicate in Selenium Chat a reminder of the upcoming release
 * Blockers should be tracked in the applicable [Release Milestone](https://github.com/SeleniumHQ/selenium/milestones)
 * Check [Pull Requests](https://github.com/SeleniumHQ/selenium/pulls) for anything that needs to be added to the milestone
+* Check [Renovate Dashboard](https://github.com/SeleniumHQ/selenium/issues/13964) for anything that should be updated before release
 * Ensure CI is passing, both [RBE](https://github.com/SeleniumHQ/selenium/actions/workflows/ci-rbe.yml?query=branch%3Atrunk) and
 [CI](https://github.com/SeleniumHQ/selenium/actions/workflows/ci.yml?query=branch%3Atrunk); note that the
 [Scheduled CI](https://github.com/SeleniumHQ/selenium/actions/workflows/ci.yml?query=branch%3Atrunk+event%3Aschedule) are the only ones
