@@ -47,9 +47,11 @@ This workflow:
 
 ## Recovering from Failures
 
-The release workflow is not yet idempotent, so do not just rerun the whole workflow after a failure. Some steps can be accomplished via workflows, but some will need to be done locally. See the manual prerequisite steps below to ensure your system is set up for all commands.
+The most common failure in our release has been one binding not publishing. Previously this has resulted in needing to do a bunch of things manually. The publish step, **except for Java** should be idempotent now. If Java failed to run, any rerun of the job will result in a failure by design.
 
-For the full release, the automated workflow does not set the release tag until the GitHub Release is actually published, so make sure you are on the merged PR commit. Start from the failed [Release Selenium workflow](https://github.com/SeleniumHQ/selenium/actions/workflows/release.yml) run and identify which jobs completed successfully. The most likely failure is that one of the five binding releases did not publish. See what has been successfully published:
+So if one publish step fails, do that locally, then then select "rerun failed jobs" in GitHub (**not rerun all jobs**). See the manual prerequisite steps below to ensure your system is set up for all commands.
+
+You can see what has been successfully published (but Java is complicated):
 
 ```sh
 ./go all:verify
@@ -59,7 +61,7 @@ For the full release, the automated workflow does not set the release tag until 
 
 Address any errors and rerun the unsuccessful release locally with `./go <language>:release`
 
-When publish step fails the following must still be done:
+If the "rerun failing jobs" option is unsuccessful and a publish step has failed, the following must still be done:
 1. Publish unsuccessful bindings locally using: `./go <language>:release`
 2. Generate Java and .NET packages with: `./go java:package && ./go dotnet:package`
 3. Copy the files in `selenium/build/dist/` to the Draft GitHub Release
